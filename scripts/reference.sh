@@ -40,7 +40,7 @@ export RUSTC_WRAPPER="$root/scripts/reference-rustc"
 cd "$root/.deps/mldsa/contracts/falcon-lock-v2"
 REFERENCE_ID=$(sha256sum Cargo.lock | cut -c1-16)
 export REFERENCE_ID
-export CARGO_TARGET_DIR="$root/target/reference-$REFERENCE_ID"
+export CARGO_TARGET_DIR="$root/target/reference-v2-$REFERENCE_ID"
 export CC_riscv64imac_unknown_none_elf="$root/scripts/riscv-clang"
 export AR_riscv64imac_unknown_none_elf="$(rustc +1.92.0 --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-ar"
 export RUSTFLAGS="-C target-feature=-a -C link-arg=-s -C link-arg=--gc-sections -C link-arg=-T -C link-arg=ckb-contract.ld"
@@ -52,7 +52,7 @@ done
 cd "$root/.deps/mldsa/contracts/mldsa-lock-v2"
 REFERENCE_ID=$(sha256sum Cargo.lock | cut -c1-16)
 export REFERENCE_ID
-export CARGO_TARGET_DIR="$root/target/reference-$REFERENCE_ID"
+export CARGO_TARGET_DIR="$root/target/reference-v2-$REFERENCE_ID"
 cargo +1.92.0 build --locked --release --target riscv64imac-unknown-none-elf
 for variant in 44 65 87; do
   cp "$CARGO_TARGET_DIR/riscv64imac-unknown-none-elf/release/mldsa$variant-lock-v2" "$root/target/upstreamF$variant.elf"

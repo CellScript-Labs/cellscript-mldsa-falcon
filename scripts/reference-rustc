@@ -1,20 +1,27 @@
 #!/usr/bin/env bash
-# The external path dependency sits outside the upstream workspace. Cargo
-# incorporates its absolute path into crate disambiguators. Keep the pinned
-# research build stable when moving the checkout.
+# Cargo includes the absolute path of an external path dependency in its
+# disambiguator and those of downstream crates. Replace the single metadata
+# flag on those targets only. Appending another metadata flag is additive.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 args=("$@")
+name=
 for ((i=1;i<${#args[@]};i++)); do
-  [[ "${args[i-1]}" == --crate-name ]] || continue
-  case "${args[i]}" in
-    ckb_fips204_utils|falcon512_lock_v2|falcon1024_lock_v2|mldsa44_lock_v2|mldsa65_lock_v2|mldsa87_lock_v2)
-      set -- "$@" "-Cmetadata=$REFERENCE_ID"
-      ;;
-  esac
-  break
+  if [[ "${args[i-1]}" == --crate-name ]]; then name=${args[i]}; fi
 done
-exec "$@" \
+case "$name" in
+  ckb_fips204_utils|falcon_lock_v2|mldsa_lock_v2|falcon512_lock_v2|falcon1024_lock_v2|mldsa44_lock_v2|mldsa65_lock_v2|mldsa87_lock_v2)
+    replaced=0
+    for ((i=1;i<${#args[@]};i++)); do
+      if [[ "${args[i-1]}" == -C && "${args[i]}" == metadata=* ]]; then
+        args[i]="metadata=$REFERENCE_ID"
+        ((replaced+=1))
+      fi
+    done
+    [[ $replaced == 1 ]] || { echo "Unexpected Cargo metadata flags for $name" >&2; exit 1; }
+    ;;
+esac
+exec "${args[@]}" \
   "--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo" \
   "--remap-path-prefix=$root/.deps/mldsa/contracts/falcon-lock-v2=/falcon" \
   "--remap-path-prefix=$root/.deps/mldsa/contracts/mldsa-lock-v2=/mldsa" \

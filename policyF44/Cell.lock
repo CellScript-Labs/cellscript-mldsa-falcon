@@ -6,11 +6,11 @@ resolver_model = "single-package-coordinate-v1"
 edition = "2027"
 name = "fips204-44-policy"
 version = "0.1.0"
-source_hash = "6f8981db1e34b312e31a9ee2696f28c04e3dacc5840c48b62ec723cd5638948a"
+source_hash = "a257981358c5d3512d67f0995b83bff01c872abf560b7779781de82c1d9f0f4f"
 compiler_requirement = "=0.33.0-alpha.2"
 resolver_compiler_version = "0.33.0-alpha.2"
 
 [root]
-manifest_digest = "sha256:0d3df3e60bccfafcb79e174805a5e604f346d9e4a466b373dba574690566ca5c"
+manifest_digest = "sha256:687f55c9451b940f1ee2697cef7496df4f411fcbede284338150abc3adbe843d"
 
 [dependencies]

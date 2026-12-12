@@ -22,12 +22,12 @@ The [transcript](../node/src/transcript.rs) starts with the raw transaction hash
 
 | Trial | Step | Original cycles | CellScript plus verifier cycles |
 | --- | --- | ---: | ---: |
-| RustCrypto | Rotation | 18,660,179 | 18,842,123 |
-| RustCrypto | Return | 17,290,409 | 17,379,373 |
-| fips204 | Rotation | 19,158,935 | 19,339,926 |
-| fips204 | Return | 15,303,425 | 15,393,341 |
-| Falcon | Rotation | 5,641,440 | 5,831,112 |
-| Falcon | Return | 1,535,255 | 1,623,753 |
+| RustCrypto | Rotation | 18,660,185 | 18,842,503 |
+| RustCrypto | Return | 17,290,018 | 17,378,719 |
+| fips204 | Rotation | 19,159,459 | 19,341,374 |
+| fips204 | Return | 15,302,869 | 15,392,258 |
+| Falcon | Rotation | 5,650,492 | 5,832,324 |
+| Falcon | Return | 1,535,413 | 1,633,390 |
 
 The table uses whole-transaction dry-run cycles confirmed by offline Script replay. It excludes the shared setup. Signatures, outpoints and transaction bytes differ across arms. These observations measure the recorded transactions and do not isolate the compiler's cost.
 

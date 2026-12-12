@@ -6,11 +6,11 @@ resolver_model = "single-package-coordinate-v1"
 edition = "2027"
 name = "falcon512-policy"
 version = "0.1.0"
-source_hash = "c17b848afcc4a410abfc32f6bd027622387d40c95ba6fd467dee001efddab4d3"
+source_hash = "2a9301c8af5630b21c3519d63569affeac2f9c4dc609ef82d2893108834b0af2"
 compiler_requirement = "=0.33.0-alpha.2"
 resolver_compiler_version = "0.33.0-alpha.2"
 
 [root]
-manifest_digest = "sha256:a0dccbdb6cac49d6b9781f2b25811e5f90cbdfc253447bc795368b80150c5af1"
+manifest_digest = "sha256:6f0fdcc84d7af4c7611b81205e064ae1f4bcc8fd453b0d6457d3e232f762c9ae"
 
 [dependencies]
