@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# The external path dependency sits outside the upstream workspace. Cargo
+# incorporates its absolute path into crate disambiguators. Keep the pinned
+# research build stable when moving the checkout.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+args=("$@")
+for ((i=1;i<${#args[@]};i++)); do
+  [[ "${args[i-1]}" == --crate-name ]] || continue
+  case "${args[i]}" in
+    ckb_fips204_utils|falcon512_lock_v2|falcon1024_lock_v2|mldsa44_lock_v2|mldsa65_lock_v2|mldsa87_lock_v2)
+      set -- "$@" "-Cmetadata=$REFERENCE_ID"
+      ;;
+  esac
+  break
+done
+exec "$@" \
+  "--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo" \
+  "--remap-path-prefix=$root/.deps/mldsa/contracts/falcon-lock-v2=/falcon" \
+  "--remap-path-prefix=$root/.deps/mldsa/contracts/mldsa-lock-v2=/mldsa" \
+  "--remap-path-prefix=$root/.deps/code/key-vault-wasm=/utils"
