@@ -1,5 +1,7 @@
 # ML-DSA and Falcon Locks in CellScript
 
+[Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.
+
 **Experimental research.** The eight v2 verifier builds cover both ML-DSA backends at 44, 65 and 87, plus Falcon-512 and Falcon-1024. The signed node study includes twelve confirmed spends. Do not use these artifacts to control funds.
 
 **[0.40 Failure ABI experiment](research/failure-abi/)** · 78/78 paired verdicts and numeric exits agree, including 70 rejections. The public baseline below remains pinned for independent reproduction.
