@@ -1,0 +1,9 @@
+# Attribution
+
+The new code in this repository is licensed under [MIT](LICENSE). Existing works and external dependencies retain their own notices and terms.
+
+ML-DSA and Falcon Locks is the work of toastmanAu and Phill. See [the reference tree](https://github.com/toastmanAu/ckb-mldsa-lock/tree/7dc89c7f4d1e6c2f48116082e608f40358986c5c) and the [author history](https://github.com/toastmanAu/ckb-mldsa-lock/commits/7dc89c7f4d1e6c2f48116082e608f40358986c5c). MIT declared in the selected contract Cargo manifests. No repository-wide LICENSE found.
+
+The test harness imports the pinned compiler's measurement and memory observer code under the [CellScript Core Team MIT notice](licenses/CellScript-MIT). The experiment does not redistribute the upstream contract source or binaries.
+
+The upstream has C and Rust ML-DSA variants plus an external Falcon verifier. Its Falcon manifest refers to a sibling key-vault-wasm path. An exact external dependency pin is still needed for a standalone original build.
