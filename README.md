@@ -1,6 +1,6 @@
 # ML-DSA and Falcon Locks in CellScript
 
-**Experimental research.** A partial translation with 11 CellScript CKB-VM scenarios. Paired original-binary replay is outstanding. Do not use these artifacts to control funds.
+**Experimental research.** ML-DSA-65 has nine paired CKB-VM cases with RustCrypto verification. Eleven isolated cases cover envelope rules. Do not use these artifacts to control funds.
 
 | Reference | Identity |
 | --- | --- |
@@ -22,18 +22,17 @@ Until such an arrangement is established, this repository remains an independent
 
 ## What runs today
 
-The structural predicate reads 37 Lock argument bytes through the actual input Lock and validates the single-signer header, signature flag and exact WitnessArgs Lock lengths for ML-DSA-44, 65 and 87 and Falcon-512 and 1024.
+[Lock policy](policy/src/main.cell) · [Signed comparison](docs/POLICY.md) · [Initial predicate study](docs/EQUIVALENCE.md) · [Feedback](CELLSCRIPT_FEEDBACK.md)
 
-[CellScript source](src/main.cell) · [Original entry](https://github.com/toastmanAu/ckb-mldsa-lock/blob/7dc89c7f4d1e6c2f48116082e608f40358986c5c/contracts/mldsa-lock-v2-rust/src/entry.rs) · [Evidence and limits](docs/EQUIVALENCE.md) · [CellScript feedback](CELLSCRIPT_FEEDBACK.md)
-
-It accepts five wire profiles in one test predicate. The upstream binaries each fix a parameter independently. No key-hash comparison, parameter-specific domain separation, signing digest or signature verification is performed. Passing synthetic bytes are not valid signatures.
+The parent validates the selected envelope then delegates to the complete original Lock. The verifier remains a trusted external dependency. The other ML-DSA variants and Falcon currently have framing evidence only. The Falcon path depends on a separate key-vault-wasm source tree.
 
 ## Reproduce
 
-On Linux x86-64, install Git, Bash, Rust via rustup, a C toolchain and standard build tools. The first run needs network access.
+On Linux x86-64, install Git, Bash, Rust via rustup, curl, xz, Clang, LLVM tools and standard build tools. The first run needs network access.
 
 ```bash
 rustup toolchain install 1.97.1 --profile minimal
+rustup toolchain install 1.92.0 --profile minimal --target riscv64imac-unknown-none-elf
 ./scripts/check.sh
 ```
 

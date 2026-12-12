@@ -17,3 +17,4 @@ checkout() {
 }
 mkdir -p .deps
 checkout .deps/cellscript https://github.com/CellScript-Labs/CellScript.git "$(cat compiler.rev)"
+checkout .deps/mldsa https://github.com/toastmanAu/ckb-mldsa-lock.git "$(cat upstream.rev)"

@@ -164,3 +164,6 @@ fn scenarios() -> Vec<Case> {
         envelope("unknown parameter", 130, 131, 3074, false),
     ]
 }
+
+#[path = "support/signed.rs"]
+mod signed;

@@ -1,10 +1,8 @@
 # CellScript feedback · ML-DSA and Falcon Locks
 
-## Evidence boundary · High · Open
+## Dynamic EXEC index in proof summaries · Medium · Open
 
-Run `./scripts/check.sh` and examine the [11 selected cases](docs/measurements.json). The independent checker accepts this artifact. The acceptance target also requires the complete original ABI, paired transactions, both assurance modes and a signed node replay. It accepts five wire profiles in one test predicate. The upstream binaries each fix a parameter independently. No key-hash comparison, parameter-specific domain separation, signing digest or signature verification is performed. Passing synthetic bytes are not valid signatures.
-
-Track these as integration gaps. No compiler defect is inferred from an unfinished protocol. Resolve them with generic role and witness bindings and compare against actual reference executions. Record each compiler change separately from the protocol revision.
+Run `./scripts/check.sh` at 1f465296 and search `target/artifacts/policy.elf.meta.json` for `exec-process-replacement:CellDep#0`. The [signed comparison](docs/policy.json) demonstrates a second execution generation for the verifier at index 1. Its index depends on the runtime search. The expected summary preserves this dependence. Represent a dynamic operand explicitly alongside the hash binding. See the [Fiber case](https://github.com/CellScript-Labs/cellscript-fiber/blob/main/CELLSCRIPT_FEEDBACK.md). Execution still checks the correct hash.
 
 ## Native library feature selection · High · Open
 

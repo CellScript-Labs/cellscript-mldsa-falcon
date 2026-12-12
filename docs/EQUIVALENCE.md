@@ -1,5 +1,7 @@
 # ML-DSA and Falcon Locks evidence · 2026-12-12
 
+This page describes the earlier isolated predicate. See the [signed Lock comparison](POLICY.md) for original-ELF evidence.
+
 ## Reference and coverage
 
 [Upstream revision](https://github.com/toastmanAu/ckb-mldsa-lock/tree/7dc89c7f4d1e6c2f48116082e608f40358986c5c) · [Entry source](https://github.com/toastmanAu/ckb-mldsa-lock/blob/7dc89c7f4d1e6c2f48116082e608f40358986c5c/contracts/mldsa-lock-v2-rust/src/entry.rs) · [Entry history](https://github.com/toastmanAu/ckb-mldsa-lock/commits/7dc89c7f4d1e6c2f48116082e608f40358986c5c/contracts/mldsa-lock-v2-rust/src/entry.rs)
