@@ -22,6 +22,8 @@ Until such an arrangement is established, this repository remains an independent
 
 ## What runs today
 
+[Witness handling and review](docs/WITNESS.md) · [Recorded layouts](docs/witness.json)
+
 [ML-DSA-65 policy](policy/src/main.cell) · [Node receipts and replay](docs/SIGNED_NODE.md) · [Signed comparison](docs/POLICY.md) · [Initial predicate study](docs/EQUIVALENCE.md) · [Feedback](CELLSCRIPT_FEEDBACK.md)
 
 The parent validates the selected envelope then delegates to the complete original Lock. The verifier remains a trusted external dependency. The [variant table](docs/POLICY.md) identifies every policy and binary. The [support crate](https://github.com/toastmanAu/key-vault-wasm/tree/5cc0c1e3cec71103dac9c5d0534ef3a693513803/crates/ckb-fips204-utils) is fetched at [utilities.rev](utilities.rev). The legacy ML-DSA Lock, wallet integration and existing deployment identities remain outside this experiment.
