@@ -2,6 +2,8 @@
 
 **Experimental research.** The eight v2 verifier builds cover both ML-DSA backends at 44, 65 and 87, plus Falcon-512 and Falcon-1024. The signed node study includes twelve confirmed spends. Do not use these artifacts to control funds.
 
+**[0.40 Failure ABI experiment](research/failure-abi/)** · 78/78 paired verdicts and numeric exits agree, including 70 rejections. The public baseline below remains pinned for independent reproduction.
+
 | Reference | Identity |
 | --- | --- |
 | Original project | [toastmanAu/ckb-mldsa-lock](https://github.com/toastmanAu/ckb-mldsa-lock) at [`7dc89c7f4d1e6c2f48116082e608f40358986c5c`](https://github.com/toastmanAu/ckb-mldsa-lock/tree/7dc89c7f4d1e6c2f48116082e608f40358986c5c) |

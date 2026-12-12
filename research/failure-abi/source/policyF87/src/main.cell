@@ -1,0 +1,42 @@
+module fips204_87::authorization;
+
+error PolicyError {
+    InvalidParamId = 40,
+    InvalidLockLength = 43,
+    InvalidLockArgsLength = 44,
+}
+
+public lock unlock() {
+    let input = source::group_input(0);
+    require ckb::cell_lock_size(input) == 90 else PolicyError::InvalidLockArgsLength;
+    require ckb::cell_lock_u8(input, 53) == 128 else PolicyError::InvalidLockArgsLength;
+    for i in 54..57 {
+        require ckb::cell_lock_u8(input, i) == 1 else PolicyError::InvalidLockArgsLength;
+    }
+    require ckb::cell_lock_u8(input, 57) == 124 else PolicyError::InvalidParamId;
+    // In a canonical three-field WitnessArgs, input_type starts after
+    // the 16-byte header, the 4-byte Bytes count and the complete lock.
+    // Reject a missing or overlong field before the bounded decoder.
+    require witness::size(input) >= 16 else PolicyError::InvalidLockLength;
+    require witness::u32_le(input, 8) == 7240 else PolicyError::InvalidLockLength;
+    let bytes = witness::bounded_lock(input, 7220);
+    require bytes.size == 7220 else PolicyError::InvalidLockLength;
+    let signed_flag = witness::byte(bytes, 0);
+    require (signed_flag & 1) == 1 else PolicyError::InvalidLockLength;
+    require signed_flag == 125 else PolicyError::InvalidParamId;
+
+    // The original Lock rechecks the complete policy and signature.
+    let verifier = Hash::from_bytes(b"\x8e\x53\xab\x90\xef\x9c\xed\x85\x75\x95\xb4\x9d\x1d\x83\x01\x7f\xc7\x67\x89\x67\x76\x2a\x38\x59\xe6\x0e\x33\xc6\xe5\x70\xe8\xb4");
+    let count = ckb::cell_count(source::cell_dep(0));
+    let mut position = count;
+    for index in 0..count {
+        if ckb::cell_data_hash_field(source::cell_dep(index)) == verifier {
+            position = index;
+            break;
+        }
+    }
+    require position < count;
+    ckb::trusted_exec_cell_dep_u8_args(position, Hash::from_bytes(b"\x8e\x53\xab\x90\xef\x9c\xed\x85\x75\x95\xb4\x9d\x1d\x83\x01\x7f\xc7\x67\x89\x67\x76\x2a\x38\x59\xe6\x0e\x33\xc6\xe5\x70\xe8\xb4"), 1, 49, 0, 0, 0);
+    require false;
+    true
+}

@@ -54,3 +54,13 @@ With [the pinned compiler](compiler.rev) at `1f465296`, run `cargo test --locked
 The [SDK signing evidence](https://github.com/CellScript-Labs/CellScript/blob/1f465296582894c0269e890a6fd05c8f9fc1e1b8/crates/cellscript-ckb-adapter/src/protocol_bundle.rs#L1170) requires a canonical `WitnessArgs` at each position. In [the local corpus](docs/witness.json), 0 of 12 application transactions round-trip all slots through that codec. The [test](tests/witness.rs) verifies 18 standard tables, 0 raw empty slots and 18 other payloads outside the table codec. The decoder check measures representation only. The [signed study](docs/SIGNED_NODE.md) checks execution.
 
 The [shared issue candidate](https://github.com/CellScript-Labs/cellscript-cobuild/blob/0575c0b5878ed6d2aad435c703999e1086f2e93c/docs/ISSUE_RAW_WITNESSES.md) proposes explicit encoding and byte ownership before signing. Keep the current checks on standard tables and require every unassigned byte to stay fixed. Do not infer a protocol from a decoding failure.
+
+## 0.40 follow-up · observable rejection order
+
+**High impact for protocol compatibility.** The public compiler `1f465296582894c0269e890a6fd05c8f9fc1e1b8` preserved the decision but lost the expected exit in 48 of 70 rejected cases. Replaying the unannotated source on the immediate control and development builds retained those failures. The [mapped trial](research/failure-abi/) on `788968d6f1bdc04d3e7ba85af533309e0ecf8112` restores all 78 selected exits. The upstream programs and fixtures remain pinned. This is an opt-in result for [CellScript #143](https://github.com/CellScript-Labs/CellScript/issues/143).
+
+Remove the Lock field or append a byte in each policy fixture. Preserve the bounded decoder and check the protocol length before the compiler-generated bound rejects. A typed decoder failure would remove this repeated wire-layout check.
+
+**Performance and maintenance.** Each of the eight ELFs grows by 304 bytes and requires 48 additional peak stack bytes. Accepted costs include changed signatures and range from 232 to 2,433 additional cycles per profile. The strict no-increase target remains open. Measure each new precondition separately before claiming zero overhead. Use the [commands and raw data](research/failure-abi/README.md) to repeat the comparison. The ordinary build cannot run the development comparison until its compiler is available independently.
+
+The parent accounts for 10983 additional cycles across eight successes. The original verifier changes by -1757 and the scheduler and loader by 608. The [per-generation comparison](research/failure-abi/README.md#where-the-successful-cycles-went) separates those terms. A group total alone overstates or understates the overhead of the policy.
