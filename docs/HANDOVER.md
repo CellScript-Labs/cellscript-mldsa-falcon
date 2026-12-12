@@ -11,3 +11,7 @@
 Keep one deployment identity per accepted parameter profile. The final signing path must bind each witness to that identity and preserve the distinct digest domains of the two signature families.
 
 This is a design constraint for future ProtocolBundle and Recipe replay. No signed bundle or cross-protocol composition is claimed.
+
+## Signed transactions
+
+Run the [saved and fresh node checks](SIGNED_NODE.md) before a handover. Keep the binary digest, genesis, resolved deployment outputs, code hashes, raw signatures and rejection records together. The code Cells in the saved setup are reconstructed from the exact local builds. A change to either stage changes the signing domain through the resolved inputs or transaction hash. Re-sign with disposable test keys after any such change and retain the old results separately.

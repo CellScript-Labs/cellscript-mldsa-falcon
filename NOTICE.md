@@ -6,4 +6,6 @@ ML-DSA and Falcon Locks is the work of toastmanAu and Phill. See [the reference 
 
 The test harness imports the pinned compiler's measurement and memory observer code under the [CellScript Core Team MIT notice](licenses/CellScript-MIT). The experiment does not redistribute the upstream contract source or binaries.
 
-The upstream has C and Rust ML-DSA variants plus an external Falcon verifier. Its Falcon manifest refers to a sibling key-vault-wasm path. An exact external dependency pin is still needed for a standalone original build.
+The upstream has C and Rust ML-DSA variants plus an external Falcon verifier. Its Falcon manifest refers to a sibling key-vault-wasm path. The sibling is [toastmanAu/key-vault-wasm at 5cc0c1e](https://github.com/toastmanAu/key-vault-wasm/tree/5cc0c1e3cec71103dac9c5d0534ef3a693513803). It includes the MIT-licensed ckb-fips204-utils crate. See the [upstream notice](licenses/key-vault-wasm-MIT), copyright 2025 Tea2x. The experiment uses Thomas Pornin’s fn-dsa libraries for Falcon and the RustCrypto and fips204 libraries for ML-DSA.
+
+The disposable CKB integration harness adapts MIT-licensed helpers from the CellScript-Labs [Fiber](https://github.com/CellScript-Labs/cellscript-fiber) and [Spore](https://github.com/CellScript-Labs/cellscript-spore) studies. It retains the programme's [MIT notice](LICENSE).

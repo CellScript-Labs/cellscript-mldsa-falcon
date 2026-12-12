@@ -1,0 +1,29 @@
+module falcon512::authorization;
+
+public lock unlock() {
+    let input = source::group_input(0);
+    require ckb::cell_lock_size(input) == 90;
+    require ckb::cell_lock_u8(input, 53) == 128;
+    for i in 54..57 {
+        require ckb::cell_lock_u8(input, i) == 1;
+    }
+    require ckb::cell_lock_u8(input, 57) == 126;
+    let bytes = witness::bounded_lock(input, 1564);
+    require bytes.size == 1564;
+    require witness::byte(bytes, 0) == 127;
+
+    // The original Lock rechecks the complete policy and signature.
+    let verifier = Hash::from_bytes(b"\x28\x07\x4f\x72\xe5\xd3\x18\xe9\x86\xae\x17\x2a\xee\x11\x6b\xe1\x80\x13\x23\x27\x6f\xdb\xc9\x28\xd9\x20\xa9\xaf\xb0\x0c\xec\xf8");
+    let count = ckb::cell_count(source::cell_dep(0));
+    let mut position = count;
+    for index in 0..count {
+        if ckb::cell_data_hash_field(source::cell_dep(index)) == verifier {
+            position = index;
+            break;
+        }
+    }
+    require position < count;
+    ckb::trusted_exec_cell_dep_u8_args(position, Hash::from_bytes(b"\x28\x07\x4f\x72\xe5\xd3\x18\xe9\x86\xae\x17\x2a\xee\x11\x6b\xe1\x80\x13\x23\x27\x6f\xdb\xc9\x28\xd9\x20\xa9\xaf\xb0\x0c\xec\xf8"), 1, 49, 0, 0, 0);
+    require false;
+    true
+}

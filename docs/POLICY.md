@@ -1,25 +1,48 @@
-# Signed Lock comparison
+# Eight signed v2 Lock profiles
 
-The [CellScript Lock](../policy/src/main.cell) checks the supported policy and locates the [original Lock](https://github.com/toastmanAu/ckb-mldsa-lock/blob/7dc89c7f4d1e6c2f48116082e608f40358986c5c/contracts/mldsa-lock-v2-rust/src/entry.rs) by its CKB data hash. It uses the trusted EXEC binding in [Cell.toml](../policy/Cell.toml). The original ELF executes all its checks again including public key binding, transcript generation and signature verification. This design measures the overhead of an additional policy check. The cryptographic implementation remains external. No reduction in verifier cost is assumed.
+Each profile pins a distinct upstream code hash. Its CellScript parent checks argument size and header, the parameter flag, the exact WitnessArgs.lock size and the signed flag. It searches CellDeps by data hash, uses a declared trusted EXEC and fails if control returns. The original verifier rechecks the entire policy, public-key commitment, transcript and signature. The new Lock has a different deployment identity and requires one more code dependency. No cryptographic primitive has been ported to CellScript.
 
-The variant here is ML-DSA-65 v2 RustCrypto. The 37-byte Script Args encode the single-key header, flag 122 and a personalized public key hash. The 5,262-byte WitnessArgs.lock begins with flag 123 followed by a 1,952-byte key and 3,309-byte signature. The RustCrypto API receives the digest and context `CKB-MLDSA-LOCK`. Preserve this distinction when comparing the separate fips204 variant.
+## Build identities and ABI
 
-The [reference build](../scripts/reference.sh) uses Rust 1.92.0 with the release and RISC-V flags from this variant. The original lacks a Cargo lockfile. The [experiment lock](../locks/mldsa65.lock) pins ckb-std, ckb-gen-types and ckb-hash at 1.1.0 and RustCrypto signatures at 66473ec. Resolving to ckb-gen-types 1.1.2 and ckb-hash 1.1.1 required Rust 1.95 or later. Rust 1.95.0 and 1.97.1 both stopped in LLVM instruction selection for AtomicLoadAdd in bytes with those dependencies and the target's -a flag. This is a Rust build compatibility observation. The reference source and the upstream target feature policy remain intact.
+| Policy | Args / witness flag | Lock field bytes | Rust ELF bytes | Parent ELF bytes | Paired cases |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [RustCrypto 44](../policy44/src/main.cell) | 120 / 121 | 3,733 | 82,600 | 5,656 | [10](policy44.json) |
+| [RustCrypto 65](../policy/src/main.cell) | 122 / 123 | 5,262 | 86,696 | 5,656 | [10](policy.json) |
+| [RustCrypto 87](../policy87/src/main.cell) | 124 / 125 | 7,220 | 90,792 | 5,656 | [10](policy87.json) |
+| [fips204 44](../policyF44/src/main.cell) | 120 / 121 | 3,733 | 66,216 | 5,656 | [10](policyF44.json) |
+| [fips204 65](../policyF65/src/main.cell) | 122 / 123 | 5,262 | 66,216 | 5,656 | [10](policyF65.json) |
+| [fips204 87](../policyF87/src/main.cell) | 124 / 125 | 7,220 | 66,216 | 5,656 | [10](policyF87.json) |
+| [Falcon 512](../policy512/src/main.cell) | 126 / 127 | 1,564 | 62,120 | 5,640 | [9](policy512.json) |
+| [Falcon 1024](../policy1024/src/main.cell) | 128 / 129 | 3,074 | 62,120 | 5,656 | [9](policy1024.json) |
 
-## Measurement
+All arguments have 37 bytes. The single-key prefix `80 01 01 01` precedes the unsigned parameter flag and a personalized BLAKE2b-256 public-key hash. Each first Lock field contains a signed flag, a public key and a signature. The ML-DSA public keys have 1,312, 1,952 and 2,592 bytes. Falcon uses 897 and 1,793 bytes. The [reference tree](https://github.com/toastmanAu/ckb-mldsa-lock/tree/7dc89c7f4d1e6c2f48116082e608f40358986c5c/contracts) provides three standalone v2 crates. The legacy Lock is outside this study.
 
-Run `./scripts/check.sh` with the [README tools](../README.md). The [test](../tests/support/signed.rs) constructs one resolved input, one equivalent output and one WitnessArgs. Signing uses public deterministic test seeds. Each side commits to its own transaction hash, serialized input Cell, length-prefixed data and two empty optional witness fields. Changing the Lock hash and adding one 37-byte CellDep changes the digest. The harness signs each side independently.
+The [build](../scripts/reference.sh) uses Rust 1.92.0, the RISC-V target, the per-crate release settings and explicit path remapping. These are reproducible research rebuilds. No deployed binary identity is assumed.
 
-Whole-transaction Script verification and selected Lock measurements use a 3.5 billion cycle ceiling. The test checks program digests for each VM generation, the verifier hash in metadata and `compiler_proves_internal_semantics = false`. There is an additional missing-verifier control. See [all rows](policy.json) and [host and memory definitions](EQUIVALENCE.md). Stack and touched pages are per generation. The separately deployed verifier retains its full code capacity. The new parent uses an additional code Cell.
+- The [RustCrypto lockfile](../locks/mldsa65.lock) applies to all three feature selections of `mldsa-lock-v2-rust`. Each invocation enables exactly one parameter set. The experiment keeps ckb-std, ckb-gen-types and ckb-hash at 1.1.0 and RustCrypto signatures at 66473ec. Newer resolutions required Rust 1.95 or later and hit LLVM AtomicLoadAdd instruction selection with `-a` on Rust 1.95 and 1.97.1.
+- The [fips204](../locks/fips204.lock) and [Falcon](../locks/falcon.lock) builds use ckb-std 0.17.2. Their manifests refer to a sibling source directory. The branch named in the upstream README is available on [the author's fork at 5cc0c1e](https://github.com/toastmanAu/key-vault-wasm/tree/5cc0c1e3cec71103dac9c5d0534ef3a693513803/crates/ckb-fips204-utils). This is the experiment's explicit support pin. The bootstrap recreates the layout under `.deps` without patching either upstream. [Zig 0.14.1](../scripts/zig.sh) compiles the C library required by ckb-std. The [wrapper](../scripts/riscv-clang) translates target flags. Stable Rust uses the installed target libraries instead of the upstream nightly build-std setting.
 
-One signature succeeded and eight cases were rejected on both sides. The invalid signature and changed public key hash reached the original verifier with codes 46 and 45. The other six cases stopped in the policy. Their exit codes differ. Twenty parent ProofPlan records had zero strict findings.
+## Signing and migration
 
-| Implementation | Code bytes | Code Cell CKB | Signed cycles | Reject cycles, sum | Peak stack bytes | Peak touched bytes |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Rust verifier | 86696 | 86757 | 10547199 | 10863994 | 198096 | 786432 |
-| Added parent | 5656 | 5717 | | | 2944 | 16384 |
-| Both stages | 92352 | 92474 | 10635854 | 10847019 | | |
+The [fixture signers](../src/signers.rs) share the on-chain parameter IDs. ML-DSA uses `ckb-mldsa-sct` for key commitments and `ckb-mldsa-msg` for messages. RustCrypto signs the digest with context `CKB-MLDSA-LOCK`. The other implementation constructs `00 || context_length || context || digest`, then uses the fips204 API with an empty context. All three public keys agree when both libraries derive them from the same fixture seed. Each of the six `OtherBackend` controls supplies the other backend's signature over the receiving transaction's digest. Both the original and translated Locks reject with exit 46 in every direction. Wallets need the verifier identity as well as the parameter flag.
 
-The signed case added 88,655 cycles (0.84%). The verifier retained the same observed peak stack and touched memory when delegated.
+Falcon uses `ckb-falcon-sct` and `ckb-falcon-msg`. It signs the digest with fn-dsa 0.3.0, `DOMAIN_NONE` and `HASH_ID_RAW`. The test signs with disposable fixture keys and deterministic randomness for repeatability. It makes no claim about a production wallet, key derivation or conformance to later revisions of the algorithm.
 
-The other ML-DSA variants and Falcon currently have framing evidence only. The Falcon path depends on a separate key-vault-wasm source tree. This replay covers local Script execution. Neither signed node inclusion nor Developer and Architect composition acceptance has been established.
+## Measured Script groups
+
+Run `./scripts/check.sh` with the [README tools](../README.md). The [test](../tests/support/signed.rs) constructs one input, one equivalent output and one WitnessArgs with both optional type fields absent. Each side commits to its own transaction hash, resolved input Cell, length-prefixed data and two empty optional fields. The script identity and extra 37-byte CellDep change the digest. Each arm is signed independently. The first nine RustCrypto-65 cases reproduce the [earlier rows](https://github.com/CellScript-Labs/cellscript-mldsa-falcon/blob/491b2bf3201b26ab643f0d3b0e151549fee65d9e/docs/policy.json) exactly. All new cases are additional observations.
+
+Whole-transaction verification and the selected Lock measurement use a 3.5 billion cycle ceiling. The table compares the original to the parent plus original. Each row contains one success. Rejection totals cover nine ML-DSA cases or eight Falcon cases. All eight missing-verifier controls are separate. Memory values show the maximum for the upstream generation in bytes. Observed maxima match when delegated. The parent adds a separate generation with a maximum stack displacement of 2,944 bytes and 16,384 touched bytes. See [measurement definitions](EQUIVALENCE.md).
+
+| Profile | Signed cycles | Rejected cycles, sum | Peak stack | Peak touched |
+| --- | ---: | ---: | ---: | ---: |
+| RustCrypto 44 | 6,646,474 → 6,735,246 | 13,572,080 → 13,663,146 | 198,096 | 782,336 |
+| RustCrypto 65 | 10,547,199 → 10,635,854 | 21,410,444 → 21,481,965 | 198,096 | 786,432 |
+| RustCrypto 87 | 17,153,189 → 17,242,054 | 34,667,502 → 34,714,998 | 202,240 | 827,392 |
+| fips204 44 | 6,138,671 → 6,227,016 | 12,592,273 → 12,668,843 | 282,336 | 880,640 |
+| fips204 65 | 9,521,975 → 9,610,884 | 19,395,100 → 19,462,769 | 287,984 | 888,832 |
+| fips204 87 | 15,104,769 → 15,192,618 | 30,600,062 → 30,649,010 | 345,200 | 946,176 |
+| Falcon 512 | 1,335,682 → 1,433,594 | 970,370 → 1,024,935 | 198,032 | 765,952 |
+| Falcon 1024 | 2,300,709 → 2,379,089 | 1,334,041 → 1,376,980 | 198,032 | 765,952 |
+
+All 78 accept/reject outcomes agree, including eight successful signatures. Each profile has six different rejection codes. [Feedback](../CELLSCRIPT_FEEDBACK.md) preserves their mapping. Adding the parent requires its ELF length plus 61 CKB under the measurement layout with a 20-byte Lock argument and no Type. The verifier remains fully deployed. Each profile produced 20 ProofPlan records with zero strict findings. The harness checks each generation's ELF digest, the metadata verifier hash and `compiler_proves_internal_semantics = false`. These measurements include differences in signed messages and verifier work. See the [separate live node trial](SIGNED_NODE.md) for multiple groups, witness extensions and transaction-level cycles.

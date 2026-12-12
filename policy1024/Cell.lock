@@ -1,0 +1,16 @@
+version = 5
+schema = "cellscript-lock-v0.30-single-package-coordinate-v1"
+resolver_model = "single-package-coordinate-v1"
+
+[package]
+edition = "2027"
+name = "falcon1024-policy"
+version = "0.1.0"
+source_hash = "c792a11005823df56744a70580f18f644fa3207f593a0cf9246cae2f43d11e11"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[root]
+manifest_digest = "sha256:87705dd85cd39a1f70e6ea8c26427b6fbd8240727f398dc49d7d56b29cfd0cbf"
+
+[dependencies]

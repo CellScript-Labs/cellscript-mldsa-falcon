@@ -1,0 +1,25 @@
+[package]
+name = "falcon1024-policy"
+edition = "2027"
+cellscript_version = "=0.33.0-alpha.2"
+version = "0.1.0"
+entry = "src/main.cell"
+
+[dependencies]
+
+[build]
+target = "riscv64-elf"
+target_profile = "ckb"
+
+[[deploy.ckb.trusted_external_verifiers]]
+schema = "cellscript-trusted-external-verifier-v1"
+name = "falcon1024"
+scope = "lock:unlock"
+operation = "exec"
+adapter = "u8-args-v1"
+code_hash = "bfeb95c97ff6361745ec317f33bfb4962e57082bf3df71d9bc4e4c1cd57db4dd"
+hash_type = "data"
+source_identity = "falcon1024-lock-v2 7dc89c7f4d1e6c2f48116082e608f40358986c5c, utils 5cc0c1e3cec71103dac9c5d0534ef3a693513803 and locks/falcon.lock"
+applicability = "Only the first group witness and the upstream signing rules of the executing Lock"
+trust_basis = "The unmodified upstream Lock rebuilt by scripts/reference.sh"
+guarantees = ["Execute the complete upstream policy, script argument binding, transcript and signature checks"]

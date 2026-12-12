@@ -1,0 +1,35 @@
+[workspace]
+
+[package]
+name = "mldsa-signed-replay"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1"
+cellscript-tools = { path = "../.deps/cellscript/crates/cellscript-tools" }
+ckb-jsonrpc-types = "=1.1.1"
+ckb-types = "=1.1.1"
+getrandom = { version = "0.3", features = ["std"] }
+blake2b_simd = "=1.0.4"
+ml-dsa = { git = "https://github.com/RustCrypto/signatures", rev = "66473ec", default-features = false }
+fips204 = { version = "=0.4.6", default-features = false, features = ["ml-dsa-44", "ml-dsa-65", "ml-dsa-87"] }
+fn-dsa-kgen = { version = "=0.3.0", default-features = false }
+fn-dsa-sign = { version = "=0.3.0", default-features = false }
+fn-dsa-vrfy = { version = "=0.3.0", default-features = false }
+rand_chacha = "=0.3.1"
+serde_json = "1"
+
+[dev-dependencies]
+ckb-testtool = "=1.1.1"
+[profile.dev.package.fn-dsa-kgen]
+opt-level = 3
+
+[profile.dev.package.fn-dsa-sign]
+opt-level = 3
+
+[profile.dev.package.fips204]
+opt-level = 3

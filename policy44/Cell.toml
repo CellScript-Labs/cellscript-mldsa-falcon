@@ -1,0 +1,25 @@
+[package]
+name = "mldsa44-policy"
+edition = "2027"
+cellscript_version = "=0.33.0-alpha.2"
+version = "0.1.0"
+entry = "src/main.cell"
+
+[dependencies]
+
+[build]
+target = "riscv64-elf"
+target_profile = "ckb"
+
+[[deploy.ckb.trusted_external_verifiers]]
+schema = "cellscript-trusted-external-verifier-v1"
+name = "mldsa44"
+scope = "lock:unlock"
+operation = "exec"
+adapter = "u8-args-v1"
+code_hash = "28da51a667f5d995ff1e8ca5261531e61c26da686fd0ca2d9a76bf74d56e1980"
+hash_type = "data"
+source_identity = "mldsa44-lock-v2-rust 7dc89c7f4d1e6c2f48116082e608f40358986c5c and locks/mldsa65.lock"
+applicability = "Only the first group witness and the upstream signing rules of the executing Lock"
+trust_basis = "The unmodified upstream Lock rebuilt by scripts/reference.sh"
+guarantees = ["Execute the complete upstream policy, script argument binding, transcript and signature checks"]

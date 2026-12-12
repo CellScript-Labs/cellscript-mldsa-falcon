@@ -1,6 +1,6 @@
 # ML-DSA and Falcon Locks in CellScript
 
-**Experimental research.** ML-DSA-65 has nine paired CKB-VM cases with RustCrypto verification. Eleven isolated cases cover envelope rules. Do not use these artifacts to control funds.
+**Experimental research.** The eight v2 verifier builds cover both ML-DSA backends at 44, 65 and 87, plus Falcon-512 and Falcon-1024. The signed node study includes twelve confirmed spends. Do not use these artifacts to control funds.
 
 | Reference | Identity |
 | --- | --- |
@@ -22,9 +22,9 @@ Until such an arrangement is established, this repository remains an independent
 
 ## What runs today
 
-[Lock policy](policy/src/main.cell) · [Signed comparison](docs/POLICY.md) · [Initial predicate study](docs/EQUIVALENCE.md) · [Feedback](CELLSCRIPT_FEEDBACK.md)
+[ML-DSA-65 policy](policy/src/main.cell) · [Node receipts and replay](docs/SIGNED_NODE.md) · [Signed comparison](docs/POLICY.md) · [Initial predicate study](docs/EQUIVALENCE.md) · [Feedback](CELLSCRIPT_FEEDBACK.md)
 
-The parent validates the selected envelope then delegates to the complete original Lock. The verifier remains a trusted external dependency. The other ML-DSA variants and Falcon currently have framing evidence only. The Falcon path depends on a separate key-vault-wasm source tree.
+The parent validates the selected envelope then delegates to the complete original Lock. The verifier remains a trusted external dependency. The [variant table](docs/POLICY.md) identifies every policy and binary. The [support crate](https://github.com/toastmanAu/key-vault-wasm/tree/5cc0c1e3cec71103dac9c5d0534ef3a693513803/crates/ckb-fips204-utils) is fetched at [utilities.rev](utilities.rev). The legacy ML-DSA Lock, wallet integration and existing deployment identities remain outside this experiment.
 
 ## Reproduce
 
@@ -32,8 +32,10 @@ On Linux x86-64, install Git, Bash, Rust via rustup, curl, xz, Clang, LLVM tools
 
 ```bash
 rustup toolchain install 1.97.1 --profile minimal
-rustup toolchain install 1.92.0 --profile minimal --target riscv64imac-unknown-none-elf
+rustup toolchain install 1.92.0 --profile minimal --component llvm-tools-preview --target riscv64imac-unknown-none-elf
 ./scripts/check.sh
 ```
 
 The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The replay writes `target/measurements.json` and checks it against the [recorded rows](docs/measurements.json). See [handover notes](docs/HANDOVER.md) before changing a pin.
+
+The default check also replays the saved node spends and rejection controls in CKB-VM. Run `./scripts/node.sh` for fresh signatures and a disposable chain after following the [node setup](docs/SIGNED_NODE.md).
