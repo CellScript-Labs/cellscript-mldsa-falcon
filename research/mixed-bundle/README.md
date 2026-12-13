@@ -1,5 +1,11 @@
 # ML-DSA and Falcon signing groups with frozen witnesses
 
+## 0.40 signed replay
+
+[Compiler b52e7e278](https://github.com/CellScript-Labs/CellScript/commit/b52e7e27804424cbd42f3ed31f51051c5a4ad73a) replaces [the earlier study pin](https://github.com/CellScript-Labs/CellScript/commit/c4a998a866828cec0de1178e6cda8c3317b345a0) for this replay. Eight policy programs retain their deployed identities across six signed rotations and returns. Both modes preserve complete witness slots up to 7,253 bytes and reject all 18 stale commitments. The external programs retain their algorithm-specific signing rules. The signed archive and the original translation pin stay fixed. The signed-admission CI job fetches the two pinned dependencies and runs the full replay.
+
+## Scope
+
 The signed corpus uses eight distinct policy ELFs and their eight external verifiers. The two ML-DSA backends have matching witness lengths. The Falcon return uses a new key for an existing program. Each [transaction](evidence.json) came from the [Failure ABI study](../failure-abi/). The [development compiler](compiler.rev) and [generated SDKs](check.mjs) reproduce the actual policy artifacts and preserve each complete signed transaction. Developer and Architect check separate evidence. The original verifier still performs the cryptographic checks.
 
 | Trial | Operation | Witness bytes in order | Signed transaction bytes |
@@ -23,10 +29,10 @@ Each mode rejects 18 individual changes under stale commitments and rejects a Re
 
 ### Reproduce
 
-Use the [build prerequisites](../../README.md#reproduce), Node 22.18 or later and a full clone with the [historical study](../failure-abi/baseline.rev). Supply Git checkouts containing the development compiler and the [SDK pin](sdk.rev). The compiler commit may be unavailable on the public remote.
+Use the [build prerequisites](../../README.md#reproduce), Node 22.18 or later and a full clone with the [historical study](../failure-abi/baseline.rev). Supply Git checkouts containing the development compiler and the [SDK pin](sdk.rev).
 
 ```bash
 research/mixed-bundle/replay.sh /path/to/CellScript /path/to/ckb-sdk-rust
 ```
 
-The script extracts both dependencies, builds missing upstream verifiers, regenerates the projections and runs the [offline VM replay](verify.sh) with the newly compiled policies. CI runs the original public study and checks saved relationships with `node research/mixed-bundle/check.mjs --records-only`. These tests do not exercise automatic wallet coordination or demonstrate a live network upgrade.
+The script extracts both dependencies, builds missing upstream verifiers, regenerates the projections and runs the [offline VM replay](verify.sh) with the newly compiled policies. CI rebuilds the signed study and runs the original public checks separately. These tests do not exercise automatic wallet coordination or demonstrate a live network upgrade.

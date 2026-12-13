@@ -70,3 +70,7 @@ Remove the Lock field or append a byte in each policy fixture. Preserve the boun
 **Performance and maintenance.** Each of the eight ELFs grows by 304 bytes and requires 48 additional peak stack bytes. Accepted costs include changed signatures and range from 232 to 2,433 additional cycles per profile. The strict no-increase target remains open. Measure each new precondition separately before claiming zero overhead. Use the [commands and raw data](research/failure-abi/README.md) to repeat the comparison. The ordinary build cannot run the development comparison until its compiler is available independently.
 
 The parent accounts for 10983 additional cycles across eight successes. The original verifier changes by -1757 and the scheduler and loader by 608. The [per-generation comparison](research/failure-abi/README.md#where-the-successful-cycles-went) separates those terms. A group total alone overstates or understates the overhead of the policy.
+
+## 0.40 signed replay · b52e7e278 · Verified scope
+
+Run the [signed study](research/mixed-bundle/) with the pinned compiler and SDK. Eight policy programs retain their deployed identities across six signed rotations and returns. Both modes preserve complete witness slots up to 7,253 bytes and reject all 18 stale commitments. The external programs retain their algorithm-specific signing rules. This result covers completed transactions. It leaves automatic signing and untested compositions open.
