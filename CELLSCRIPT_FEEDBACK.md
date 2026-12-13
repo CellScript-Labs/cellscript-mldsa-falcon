@@ -1,5 +1,16 @@
 # CellScript feedback · ML-DSA and Falcon Locks
 
+## High · Signer coverage needs a deployment binding
+
+Two providers use identical ML-DSA payload widths. Selecting a policy from its seal length would lose the provider binding.
+At 4b653752c the [deployed review](research/deployed-review/) selects
+the SDK from each input and checks the external code dependency.
+Both modes agree on 18 requests. A stale dependency fails independently
+of message equality. Callers remain responsible for the trust anchor.
+The Rust profile can now own fields. Reusing an existing resolved-group
+profile in this driver requires an explicit clone.
+
+
 ## Authoring v16 · Migration evidence
 
 All 9 selected entries retained their ELF and EffectFacts digests. Rebuild the package interface, typed evidence and scheduling sidecars together. See the [pinned comparison and reproduction](research/authoring-v16/README.md). The scheduler now requires instance binding. Preserve the historical compiler pin when replaying earlier evidence.
