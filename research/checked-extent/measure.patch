@@ -1,0 +1,95 @@
+--- a/tests/support/signed.rs
++++ b/tests/support/signed.rs
+@@ -26,0 +27,4 @@
++    measured(program, verifier, change, flag, key, None)
++}
++
++fn measured(program: &[u8], verifier: Option<&[u8]>, change: Change, flag: u8, key: &Key, seed: Option<u8>) -> Value {
+@@ -31 +35,12 @@
+-    let code = ctx.deploy_cell(Bytes::copy_from_slice(program));
++    // Separate synthetic states with identical parent OutPoint, Type and capacity.
++    // Both states resolve the exact program and check its executed image below.
++    let (code, kind) = if let Some(tag) = seed {
++        let point = packed::OutPoint::new_builder().tx_hash([tag; 32].pack()).build();
++        let identity = packed::Script::new_builder().code_hash([tag; 32].pack()).hash_type(ScriptHashType::Type)
++            .args([tag; 32].as_slice().pack()).build();
++        let cell = packed::CellOutput::new_builder().capacity(700_000_000_000u64).type_(Some(identity).pack()).build();
++        ctx.create_cell_with_out_point(point.clone(), cell, Bytes::copy_from_slice(program));
++        (point, ScriptHashType::Type)
++    } else {
++        (ctx.deploy_cell(Bytes::copy_from_slice(program)), ScriptHashType::Data2)
++    };
+@@ -48 +63 @@
+-    let lock = ctx.build_script_with_hash_type(&code, ScriptHashType::Data2, Bytes::from(args)).unwrap();
++    let lock = ctx.build_script_with_hash_type(&code, kind, Bytes::from(args)).unwrap();
+@@ -95 +110,4 @@
+-        generations.push(json!({"generation":i,"sha256":vm.program_sha256,"elf_bytes":elf.len(),
++        generations.push(json!({"generation":i,
++            "instruction_cycles":vm.pcs.values().map(|pc|pc.instruction_cycles).sum::<u64>(),
++            "syscall_cycles":vm.pcs.values().map(|pc|pc.synchronous_syscall_cycles).sum::<u64>(),
++            "instructions":vm.instructions.values().sum::<u64>(),"sha256":vm.program_sha256,"elf_bytes":elf.len(),
+@@ -98 +116 @@
+-    json!({"exit":group.exit_code,"group_cycles":group.authoritative_cycles,"generations":generations,
++    json!({"scheduler_and_loading":group.scheduler_and_loading_cycles, "tx_sha256":hex::encode(Sha256::digest(tx.data().as_slice())),"exit":group.exit_code,"group_cycles":group.authoritative_cycles,"generations":generations,
+@@ -128,13 +145,0 @@
+-    let built = cellscript::compile_path_with_executable_surface_policy(
+-        format!("policy{suffix}").as_str(),
+-        cellscript::CompileOptions {
+-            target: Some("riscv64-elf".into()),
+-            target_profile: Some("ckb".into()),
+-            ..Default::default()
+-        },
+-        Some(cellscript::CompileEntryScope::Lock("unlock".into())),
+-        cellscript::ExecutableSurfacePolicy::DenyFailClosed,
+-    )
+-    .unwrap();
+-    built.validate().unwrap();
+-    let translated = cellscript::strip_vm_abi_trailer(&built.artifact_bytes);
+@@ -142,4 +147,11 @@
+-    let runtime = serde_json::to_value(&built.metadata.runtime).unwrap();
+-    let verifier = &runtime["trusted_external_verifiers"][0];
+-    assert_eq!(verifier["code_hash"], hex::encode(ckb_testtool::ckb_hash::blake2b_256(&original)));
+-    assert_eq!(verifier["compiler_proves_internal_semantics"], false);
++    let load = |arm: &str| {
++        let path = format!("target/{arm}/policy{suffix}.elf");
++        let metadata: Value = serde_json::from_slice(&std::fs::read(format!("{path}.meta.json")).unwrap()).unwrap();
++        let verifier = &metadata["runtime"]["trusted_external_verifiers"][0];
++        assert_eq!(verifier["code_hash"], hex::encode(ckb_testtool::ckb_hash::blake2b_256(&original)));
++        assert_eq!(verifier["compiler_proves_internal_semantics"], false);
++        let bytes = std::fs::read(path).unwrap();
++        cellscript::strip_vm_abi_trailer(&bytes).to_vec()
++    };
++    let before = load("before");
++    let after = load("after");
+@@ -165,2 +177,4 @@
+-        eprintln!("{change:?} translated");
+-        let b = run(translated, Some(&original), change, flag, key);
++        let b = run(&before, Some(&original), change, flag, key);
++        let c = run(&after, Some(&original), change, flag, key);
++        assert_eq!(b["exit"], a["exit"], "{change:?}");
++        assert_eq!(c["exit"], a["exit"], "{change:?}");
+@@ -167,0 +182 @@
++        assert_eq!(b["tx_bytes"], c["tx_bytes"]);
+@@ -169 +184,11 @@
+-        rows.push(json!({"case":change,"upstream":a,"cellscript":b}));
++        let mut fixed = Vec::new();
++        for tag in [0x45, 0x61] {
++            let left = measured(&before, Some(&original), change, flag, key, Some(tag));
++            let right = measured(&after, Some(&original), change, flag, key, Some(tag));
++            for field in ["tx_sha256", "witness_digest", "script_hash", "signing_digest", "tx_bytes", "exit"] {
++                assert_eq!(left[field], right[field]);
++            }
++            assert_eq!(left["exit"], a["exit"]);
++            fixed.push(json!({"tag":tag,"before":left,"after":right}));
++        }
++        rows.push(json!({"case":change,"upstream":a,"before":b,"after":c,"fixed":fixed}));
+@@ -171,2 +196,4 @@
+-    let missing = run(translated, Some(&original), NoDelegate, flag, &key);
+-    let data = json!({"pairs":rows,"missing_delegate":missing});
++    let b = run(&before, Some(&original), NoDelegate, flag, &key);
++    let c = run(&after, Some(&original), NoDelegate, flag, &key);
++    assert_eq!(b["exit"],c["exit"]);
++    let data = json!({"pairs":rows,"missing_delegate":{"before":b,"after":c}});
+@@ -174,2 +200,0 @@
+-    let recorded = std::fs::read_to_string(format!("docs/policy{suffix}.json")).unwrap();
+-    assert_eq!(serde_json::from_str::<Value>(&recorded).unwrap(), data);

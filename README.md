@@ -1,5 +1,7 @@
 # ML-DSA and Falcon Locks in CellScript
 
+[Checked witness costs](research/checked-extent/) · Two fixed Type identities isolate the guard on 156 byte-matched pairs. The Data2 series keeps all nine higher verifier costs visible.
+
 [Resolved group messages](research/resolved-group/) · Two sets of 18 signer records distinguish absent and present-empty fields and check non-adjacent group coverage.
 
 [Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.

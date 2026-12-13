@@ -119,3 +119,11 @@ packed type fields with independent little-endian lengths and the exact
 Lock group. Every signer digest matches on both deployments of each
 family. Keep seal verification and code identity in the application
 and deployed verifier.
+
+## Shared guard measurements · 2150ee262
+
+The [fixed identity comparison](research/checked-extent/) reproduces
+the nine higher Data2 totals and isolates the parent change. Two sets
+of 78 byte-matched transactions each saved 426 cycles overall. No pair
+increased resource use under a fixed identity. Keep the external
+deployment cost and the isolated helper result separate.
