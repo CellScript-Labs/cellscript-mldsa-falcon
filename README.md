@@ -1,5 +1,7 @@
 # ML-DSA and Falcon Locks in CellScript
 
+[Resolved group messages](research/resolved-group/) · Two sets of 18 signer records distinguish absent and present-empty fields and check non-adjacent group coverage.
+
 [Native reimplementation and interoperability](docs/NATIVE.md) · New deployments prioritize equivalent authority, business outcomes and asset flows. Existing clients and Cells retain their protocol-specific requirements.
 
 **[Frozen signature groups](research/mixed-bundle/)** · Both ProtocolBundle modes reproduce six signed transactions across eight verifier deployments. The original verifier remains responsible for signatures.
