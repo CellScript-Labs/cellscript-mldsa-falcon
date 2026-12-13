@@ -96,3 +96,11 @@ uses at most the baseline instruction count and cycles on all 78 pairs.
 Nine group totals still increase. The per-generation trace attributes
 those increases to the original verifier running on changed inputs.
 Keep measuring both terms when changing a signed policy identity.
+
+## Dual-mode admission · compiler 48f9aa41b
+
+The [paired SDK replay](research/dual-sdk/) checks the same frozen
+transactions against compiled-source and independent admission. Earlier
+driver assumptions must follow the measured entry and receipt pin.
+The new replay checks both complete proof and effect digests and
+preserves the native and external witness boundaries.
