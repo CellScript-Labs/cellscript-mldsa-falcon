@@ -1,5 +1,7 @@
 # ML-DSA and Falcon Locks in CellScript
 
+[Signing checkpoints](research/checkpoint-review/) · Three deployments covered two ML-DSA providers and Falcon. Both SDKs reconstructed 18 intermediate or complete candidates.
+
 [Signing session v5](research/resolved-session/) · 18 generated SDK reviews matched the signed messages. Both signer orders produced identical transactions.
 
 [Checked witness costs](research/checked-extent/) · Two fixed Type identities isolate the guard on 156 byte-matched pairs. The Data2 series keeps all nine higher verifier costs visible.
