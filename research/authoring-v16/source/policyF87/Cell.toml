@@ -1,0 +1,25 @@
+[package]
+name = "fips204-87-policy"
+edition = "2027"
+cellscript_version = "=0.33.0-alpha.2"
+version = "0.1.0"
+entry = "src/main.cell"
+
+[dependencies]
+
+[build]
+target = "riscv64-elf"
+target_profile = "ckb"
+
+[[deploy.ckb.trusted_external_verifiers]]
+schema = "cellscript-trusted-external-verifier-v1"
+name = "fips204_87"
+scope = "lock:unlock"
+operation = "exec"
+adapter = "u8-args-v1"
+code_hash = "8e53ab90ef9ced857595b49d1d83017fc7678967762a3859e60e33c6e570e8b4"
+hash_type = "data"
+source_identity = "mldsa87-lock-v2 7dc89c7f4d1e6c2f48116082e608f40358986c5c, utils 5cc0c1e3cec71103dac9c5d0534ef3a693513803 and locks/fips204.lock"
+applicability = "Only the first group witness and the upstream signing rules of the executing Lock"
+trust_basis = "The unmodified upstream Lock rebuilt by scripts/reference.sh"
+guarantees = ["Execute the complete upstream policy, script argument binding, transcript and signature checks"]

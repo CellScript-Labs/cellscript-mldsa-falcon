@@ -1,0 +1,29 @@
+module mldsa87::authorization;
+
+pub lock unlock() {
+    let input = source::group_input(0);
+    require ckb::cell_lock_size(input) == 90;
+    require ckb::cell_lock_u8(input, 53) == 128;
+    for i in 54..57 {
+        require ckb::cell_lock_u8(input, i) == 1;
+    }
+    require ckb::cell_lock_u8(input, 57) == 124;
+    let bytes = witness::bounded_lock(input, 7220);
+    require bytes.size == 7220;
+    require witness::byte(bytes, 0) == 125;
+
+    // The original Lock rechecks the complete policy and signature.
+    let verifier = Hash::from_bytes(b"\x5a\x7b\xf7\x32\xca\x56\x5a\x5c\xcd\xf9\x58\x36\x8e\x15\xa9\x7f\xc3\x6f\x5d\x6a\x2d\x17\x68\xd4\xc9\xcb\x56\x16\x49\x0f\x5d\x5c");
+    let count = ckb::cell_count(source::cell_dep(0));
+    let mut position = count;
+    for index in 0..count {
+        if ckb::cell_data_hash_field(source::cell_dep(index)) == verifier {
+            position = index;
+            break;
+        }
+    }
+    require position < count;
+    ckb::trusted_exec_cell_dep_u8_args(position, Hash::from_bytes(b"\x5a\x7b\xf7\x32\xca\x56\x5a\x5c\xcd\xf9\x58\x36\x8e\x15\xa9\x7f\xc3\x6f\x5d\x6a\x2d\x17\x68\xd4\xc9\xcb\x56\x16\x49\x0f\x5d\x5c"), 1, 49, 0, 0, 0);
+    require false;
+    true
+}

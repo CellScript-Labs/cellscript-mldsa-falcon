@@ -1,0 +1,29 @@
+module fips204_44::authorization;
+
+pub lock unlock() {
+    let input = source::group_input(0);
+    require ckb::cell_lock_size(input) == 90;
+    require ckb::cell_lock_u8(input, 53) == 128;
+    for i in 54..57 {
+        require ckb::cell_lock_u8(input, i) == 1;
+    }
+    require ckb::cell_lock_u8(input, 57) == 120;
+    let bytes = witness::bounded_lock(input, 3733);
+    require bytes.size == 3733;
+    require witness::byte(bytes, 0) == 121;
+
+    // The original Lock rechecks the complete policy and signature.
+    let verifier = Hash::from_bytes(b"\xed\x18\x64\x89\xf2\x9f\x5d\x75\x1c\xed\x04\x3b\xbf\xca\x98\x6d\x66\x41\x78\xd0\x0e\xea\x66\x73\xfe\xd1\x31\x69\x18\xe6\x71\x50");
+    let count = ckb::cell_count(source::cell_dep(0));
+    let mut position = count;
+    for index in 0..count {
+        if ckb::cell_data_hash_field(source::cell_dep(index)) == verifier {
+            position = index;
+            break;
+        }
+    }
+    require position < count;
+    ckb::trusted_exec_cell_dep_u8_args(position, Hash::from_bytes(b"\xed\x18\x64\x89\xf2\x9f\x5d\x75\x1c\xed\x04\x3b\xbf\xca\x98\x6d\x66\x41\x78\xd0\x0e\xea\x66\x73\xfe\xd1\x31\x69\x18\xe6\x71\x50"), 1, 49, 0, 0, 0);
+    require false;
+    true
+}

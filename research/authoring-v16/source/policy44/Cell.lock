@@ -1,0 +1,16 @@
+version = 5
+schema = "cellscript-lock-v0.30-single-package-coordinate-v1"
+resolver_model = "single-package-coordinate-v1"
+
+[package]
+edition = "2027"
+name = "mldsa44-policy"
+version = "0.1.0"
+source_hash = "c272cefc20bfb6ad6a1f2276f1b094ebd537121cb5d520998553e96f5d175453"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[root]
+manifest_digest = "sha256:1e76fe9c9449039ff6027830e041b5a9ad6ef38787f8c46ef7ea4a55c229cdc9"
+
+[dependencies]

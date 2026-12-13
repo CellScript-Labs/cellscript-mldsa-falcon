@@ -1,0 +1,16 @@
+version = 5
+schema = "cellscript-lock-v0.30-single-package-coordinate-v1"
+resolver_model = "single-package-coordinate-v1"
+
+[package]
+edition = "2027"
+name = "fips204-44-policy"
+version = "0.1.0"
+source_hash = "a257981358c5d3512d67f0995b83bff01c872abf560b7779781de82c1d9f0f4f"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[root]
+manifest_digest = "sha256:687f55c9451b940f1ee2697cef7496df4f411fcbede284338150abc3adbe843d"
+
+[dependencies]

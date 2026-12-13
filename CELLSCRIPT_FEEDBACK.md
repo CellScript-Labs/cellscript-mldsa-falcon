@@ -1,5 +1,9 @@
 # CellScript feedback · ML-DSA and Falcon Locks
 
+## Authoring v16 · Migration evidence
+
+All 9 selected entries retained their ELF and EffectFacts digests. Rebuild the package interface, typed evidence and scheduling sidecars together. See the [pinned comparison and reproduction](research/authoring-v16/README.md). The scheduler now requires instance binding. Preserve the historical compiler pin when replaying earlier evidence.
+
 ## Large records and shared signing coverage · High · Verified transport
 
 Run [the mixed bundle replay](research/mixed-bundle/) at `c4a998a86`. The 7,253-byte ML-DSA return witnesses and all three sets of rotation records round-trip in both admission modes without adding entry fields. A five-byte input-type field and a present empty output-type survive intact. The first group owns inputs 0 and 2. The other group begins at 1. Both sign the same extra bytes at 3. The application declares one packing operation for those bytes. Track the signature checks separately for each group. Changing the continuation or the extra has different consequences under the original transcript.
