@@ -87,3 +87,12 @@ the hand-computed envelope offset and keeps malformed payload failures
 inside the bounded decoder. Independent checking now admits the branded
 group input. Each parent uses 16 additional stack bytes and 56 to 64
 additional ELF bytes. The signed-node evidence remains at its original pin.
+
+## Checked lock extent after branch fusion · 6c5ba6294
+
+[Replaying all eight policies](research/fused-conditions/) removes the
+previous stack increase and saves 16 ELF bytes per parent. The parent
+uses at most the baseline instruction count and cycles on all 78 pairs.
+Nine group totals still increase. The per-generation trace attributes
+those increases to the original verifier running on changed inputs.
+Keep measuring both terms when changing a signed policy identity.

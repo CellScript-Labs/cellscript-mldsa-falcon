@@ -1,0 +1,63 @@
+--- a/tests/support/signed.rs
++++ b/tests/support/signed.rs
+@@ -95 +95,4 @@
+-        generations.push(json!({"generation":i,"sha256":vm.program_sha256,"elf_bytes":elf.len(),
++        generations.push(json!({"generation":i,
++            "instruction_cycles":vm.pcs.values().map(|pc|pc.instruction_cycles).sum::<u64>(),
++            "syscall_cycles":vm.pcs.values().map(|pc|pc.synchronous_syscall_cycles).sum::<u64>(),
++            "syscalls":vm.syscalls,"instructions":vm.instructions.values().sum::<u64>(),"sha256":vm.program_sha256,"elf_bytes":elf.len(),
+@@ -98 +101 @@
+-    json!({"exit":group.exit_code,"group_cycles":group.authoritative_cycles,"generations":generations,
++    json!({"tx_sha256":hex::encode(Sha256::digest(tx.data().as_slice())),"exit":group.exit_code,"group_cycles":group.authoritative_cycles,"scheduler_and_loading":group.scheduler_and_loading_cycles,"generations":generations,
+@@ -128,13 +130,0 @@
+-    let built = cellscript::compile_path_with_executable_surface_policy(
+-        format!("policy{suffix}").as_str(),
+-        cellscript::CompileOptions {
+-            target: Some("riscv64-elf".into()),
+-            target_profile: Some("ckb".into()),
+-            ..Default::default()
+-        },
+-        Some(cellscript::CompileEntryScope::Lock("unlock".into())),
+-        cellscript::ExecutableSurfacePolicy::DenyFailClosed,
+-    )
+-    .unwrap();
+-    built.validate().unwrap();
+-    let translated = cellscript::strip_vm_abi_trailer(&built.artifact_bytes);
+@@ -142,4 +132,11 @@
+-    let runtime = serde_json::to_value(&built.metadata.runtime).unwrap();
+-    let verifier = &runtime["trusted_external_verifiers"][0];
+-    assert_eq!(verifier["code_hash"], hex::encode(ckb_testtool::ckb_hash::blake2b_256(&original)));
+-    assert_eq!(verifier["compiler_proves_internal_semantics"], false);
++    let load = |arm: &str| {
++        let path = format!("target/{arm}/policy{suffix}.elf");
++        let metadata: Value = serde_json::from_slice(&std::fs::read(format!("{path}.meta.json")).unwrap()).unwrap();
++        let verifier = &metadata["runtime"]["trusted_external_verifiers"][0];
++        assert_eq!(verifier["code_hash"], hex::encode(ckb_testtool::ckb_hash::blake2b_256(&original)));
++        assert_eq!(verifier["compiler_proves_internal_semantics"], false);
++        let bytes = std::fs::read(path).unwrap();
++        cellscript::strip_vm_abi_trailer(&bytes).to_vec()
++    };
++    let before = load("before");
++    let after = load("after");
+@@ -165,2 +162,4 @@
+-        eprintln!("{change:?} translated");
+-        let b = run(translated, Some(&original), change, flag, key);
++        let b = run(&before, Some(&original), change, flag, key);
++        let c = run(&after, Some(&original), change, flag, key);
++        assert_eq!(b["exit"], a["exit"], "{change:?}");
++        assert_eq!(c["exit"], a["exit"], "{change:?}");
+@@ -167,0 +167 @@
++        assert_eq!(b["tx_bytes"], c["tx_bytes"]);
+@@ -169 +169 @@
+-        rows.push(json!({"case":change,"upstream":a,"cellscript":b}));
++        rows.push(json!({"case":change,"upstream":a,"before":b,"after":c}));
+@@ -171,2 +171,4 @@
+-    let missing = run(translated, Some(&original), NoDelegate, flag, &key);
+-    let data = json!({"pairs":rows,"missing_delegate":missing});
++    let b = run(&before, Some(&original), NoDelegate, flag, &key);
++    let c = run(&after, Some(&original), NoDelegate, flag, &key);
++    assert_eq!(b["exit"],c["exit"]);
++    let data = json!({"pairs":rows,"missing_delegate":{"before":b,"after":c}});
+@@ -174,2 +175,0 @@
+-    let recorded = std::fs::read_to_string(format!("docs/policy{suffix}.json")).unwrap();
+-    assert_eq!(serde_json::from_str::<Value>(&recorded).unwrap(), data);
