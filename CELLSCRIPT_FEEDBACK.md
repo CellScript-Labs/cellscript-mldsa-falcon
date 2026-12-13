@@ -127,3 +127,17 @@ the nine higher Data2 totals and isolates the parent change. Two sets
 of 78 byte-matched transactions each saved 426 cycles overall. No pair
 increased resource use under a fixed identity. Keep the external
 deployment cost and the isolated helper result separate.
+
+## P2 · Resolved Lock review in a generated wallet
+
+At CellScript `b833c00f7`, generate a TypeScript builder and try to
+reconstruct a signing digest from a packed transaction and its resolved
+inputs for ML-DSA and Falcon. The packed-span API lacks previous outputs
+and the external Lock's witness normalization. Applications had to
+duplicate the update order to reproduce the reference digest.
+
+At `758b09883`, run the [wallet replay](research/wallet-coverage/).
+The generated `reviewResolvedLockMessage` accepts authenticated input
+records and an explicit profile. 18 Lock profiles from 12 transactions matched. All 54 controlled changes to the head seal, input data or OutPoint produced the expected results in each mode.
+Keep the independent Rust comparisons when changing serialization or
+normalization. Wallets still own the trust decision for resolved cells.
