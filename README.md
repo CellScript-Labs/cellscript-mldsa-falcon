@@ -1,5 +1,7 @@
 # ML-DSA and Falcon Locks in CellScript
 
+[Signing session v5](research/resolved-session/) · 18 generated SDK reviews matched the signed messages. Both signer orders produced identical transactions.
+
 [Checked witness costs](research/checked-extent/) · Two fixed Type identities isolate the guard on 156 byte-matched pairs. The Data2 series keeps all nine higher verifier costs visible.
 
 [Resolved group messages](research/resolved-group/) · Two sets of 18 signer records distinguish absent and present-empty fields and check non-adjacent group coverage.
