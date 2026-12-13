@@ -78,3 +78,12 @@ The parent accounts for 10983 additional cycles across eight successes. The orig
 ## 0.40 signed replay · b52e7e278 · Verified scope
 
 Run the [signed study](research/mixed-bundle/) with the pinned compiler and SDK. Eight policy programs retain their deployed identities across six signed rotations and returns. Both modes preserve complete witness slots up to 7,253 bytes and reject all 18 stale commitments. The external programs retain their algorithm-specific signing rules. This result covers completed transactions. It leaves automatic signing and untested compositions open.
+
+## Checked lock extent and the mapped policy ABI
+
+[The eight policy replays](research/lock-extent/README.md) at compiler
+3e70e3d45 preserve all 78 upstream exit codes. The checked guard removes
+the hand-computed envelope offset and keeps malformed payload failures
+inside the bounded decoder. Independent checking now admits the branded
+group input. Each parent uses 16 additional stack bytes and 56 to 64
+additional ELF bytes. The signed-node evidence remains at its original pin.
