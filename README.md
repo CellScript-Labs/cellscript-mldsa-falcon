@@ -1,5 +1,7 @@
 # ML-DSA and Falcon Locks in CellScript
 
+[Signed replay on 0.40](research/checked-v17/) covers 9 entries and 251 proof records in each admission mode. Both modes passed 34 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
+
 **Default build at 3a591203** · The eight policies share [one layout package](layout/src/main.cell). All 78 paired numeric exits match, including 70 refusals. All eight missing-verifier controls return 5. Parent ELFs measure 6,072 or 6,088 bytes. The [external programs](docs/POLICY.md) still perform the full signature checks.
 
 [Signing checkpoints](research/checkpoint-review/) · Three deployments covered two ML-DSA providers and Falcon. Both SDKs reconstructed 18 intermediate or complete candidates.

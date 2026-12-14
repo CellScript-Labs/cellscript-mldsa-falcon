@@ -1,0 +1,164 @@
+[
+  {
+    "path": "policy",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "policy-unlock",
+    "scope": "mldsa-falcon",
+    "bytes": 5736,
+    "elf": "639b8ee6c2196074f6584b8d88ebaf2581ab13b1166c7205a35e48eb44b6c92d",
+    "effects": "c6c0164ec88a977884cfe500432023c25ecb04d6af28dba4dfaff9dba741abe1",
+    "plans": 30,
+    "proof": "5835bea8dd6e9948e3d3903298873ff7695ff46dbb80006f1e837973a04042b3",
+    "selectors": "bed66e9002b7d6d311db592551613c3d8c70b7e50a8478038ef59995c944ac1a",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  },
+  {
+    "path": "policy1024",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "policy1024-unlock",
+    "scope": "mldsa-falcon",
+    "bytes": 5736,
+    "elf": "8f0f625f1951ed77b506b194b6eccb99e46efc4e0cf33f9cdb1e5cbff682c841",
+    "effects": "c6c0164ec88a977884cfe500432023c25ecb04d6af28dba4dfaff9dba741abe1",
+    "plans": 30,
+    "proof": "f3d468e535b996df1239befdca2d9024daacf48df0933be1bb4bcbb461c6d481",
+    "selectors": "10f722dc2a0097838ce35097df1436a9fcfa691197b0ead37abc86dfb6b4e01c",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  },
+  {
+    "path": "policy44",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "policy44-unlock",
+    "scope": "mldsa-falcon",
+    "bytes": 5736,
+    "elf": "0fa936fe2824ec3dbd8d650293d887fecbb1403e5243f2fb922eee1bc5c5ac41",
+    "effects": "c6c0164ec88a977884cfe500432023c25ecb04d6af28dba4dfaff9dba741abe1",
+    "plans": 30,
+    "proof": "a3bcd7243fc6601e229f29cdc12c0378b6028cb1ae28a58b612d9e8953a0bc0e",
+    "selectors": "ae3b954976d960cdceaefbdade41130032ada1cf8690e1c62d5a11ecb06b249b",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  },
+  {
+    "path": "policy512",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "policy512-unlock",
+    "scope": "mldsa-falcon",
+    "bytes": 5720,
+    "elf": "b93682fde7672d95c85e1eaf57545c8b18ee84a5fc6203bfa6e0e6264982f92b",
+    "effects": "c6c0164ec88a977884cfe500432023c25ecb04d6af28dba4dfaff9dba741abe1",
+    "plans": 30,
+    "proof": "5bea05de26c7656d05e668660f8a3a80693dbb101e07ab4d4337ca8d1e9110f2",
+    "selectors": "7fbeea9c56c353f4b063c078811fe4cd6ad7ebde2cffadda7a12b0a1d9f05c3e",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  },
+  {
+    "path": "policy87",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "policy87-unlock",
+    "scope": "mldsa-falcon",
+    "bytes": 5736,
+    "elf": "99eac7973454db5233709e58fd8ca9072ed2b501b5690c210bbf0e54a9964b3d",
+    "effects": "c6c0164ec88a977884cfe500432023c25ecb04d6af28dba4dfaff9dba741abe1",
+    "plans": 30,
+    "proof": "196ef9e2003b3f2fca6d441e8522ed38c003220096e49b94cb0d8403b1635aba",
+    "selectors": "85a5ebfc5e75c8f8ab5fb908e0e6c2c8b3b8696cc7a365718f398a3760a93383",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  },
+  {
+    "path": "policyF44",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "policyF44-unlock",
+    "scope": "mldsa-falcon",
+    "bytes": 5736,
+    "elf": "38858f7c840197ccca864e1f1ad9bf5359ffde28912ef7eaeaf704fc5b3efa35",
+    "effects": "c6c0164ec88a977884cfe500432023c25ecb04d6af28dba4dfaff9dba741abe1",
+    "plans": 30,
+    "proof": "a27c4c29b3ffbc0390c56fe78663f4809fc7fe26cf0b972e96ccc110551a8b27",
+    "selectors": "ae3b954976d960cdceaefbdade41130032ada1cf8690e1c62d5a11ecb06b249b",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  },
+  {
+    "path": "policyF65",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "policyF65-unlock",
+    "scope": "mldsa-falcon",
+    "bytes": 5736,
+    "elf": "3fa0c256b62461c7725d93869d6d9a0a0b0f7ec30770eb534a6ba1a0daeb0bd1",
+    "effects": "c6c0164ec88a977884cfe500432023c25ecb04d6af28dba4dfaff9dba741abe1",
+    "plans": 30,
+    "proof": "561898bd33eef9a2e00547e36e2d1d616419ccfa142e018000defe19dc5142cf",
+    "selectors": "bed66e9002b7d6d311db592551613c3d8c70b7e50a8478038ef59995c944ac1a",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  },
+  {
+    "path": "policyF87",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "policyF87-unlock",
+    "scope": "mldsa-falcon",
+    "bytes": 5736,
+    "elf": "0d1c115ea7eba329a3bae759eb1e0c49a19e4ec3dfb9b6e95376281d27ffe7cf",
+    "effects": "c6c0164ec88a977884cfe500432023c25ecb04d6af28dba4dfaff9dba741abe1",
+    "plans": 30,
+    "proof": "af3847b05f4663157778ad633c927904d2d4158c4cc2bcee9fa9816146c604df",
+    "selectors": "85a5ebfc5e75c8f8ab5fb908e0e6c2c8b3b8696cc7a365718f398a3760a93383",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  },
+  {
+    "path": "src/main.cell",
+    "kind": "action",
+    "name": "verify",
+    "entry": "src_main.cell-verify",
+    "scope": "mldsa-falcon",
+    "bytes": 3464,
+    "elf": "87fa7ebd83337a6fcc3b849effc58b07c57ee75d9a122c8b77e2a6e32fdead58",
+    "effects": "8a2fa793258379b21bbecc129a4a81d1f8aa95ff65b36c1956dca6dc93986f70",
+    "plans": 11,
+    "proof": "001f24ec6c3b1c3b2bc018011aa4ea758f21e99df3bab00b0203b6e7a05d6b22",
+    "selectors": "f2cb4ee8e198b75caed25f25877aa8c278a3065e849b2a210228be29692be530",
+    "tests": [
+      10,
+      0,
+      2
+    ]
+  }
+]
