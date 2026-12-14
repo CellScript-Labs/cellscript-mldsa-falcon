@@ -1,0 +1,26 @@
+{
+  "series": {
+    "data2": {
+      "count": 86,
+      "before": 204577626,
+      "after": 204481783,
+      "parentEcallDelta": -138,
+      "higher": 0
+    },
+    "fixed-45": {
+      "count": 78,
+      "before": 204494349,
+      "after": 204422191,
+      "parentEcallDelta": -114,
+      "higher": 0
+    },
+    "fixed-61": {
+      "count": 78,
+      "before": 204486969,
+      "after": 204414811,
+      "parentEcallDelta": -114,
+      "higher": 0
+    }
+  },
+  "increases": []
+}

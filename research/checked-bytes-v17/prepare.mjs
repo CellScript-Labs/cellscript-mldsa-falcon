@@ -11,7 +11,7 @@ const sample = read(join(lab, 'main.cell'))
 const declarations = sample.slice(sample.indexOf('const KEY_BYTES:'), sample.indexOf('const PARAMETER:'))
 const original = read(join(root, 'policy/src/main.cell'))
 const guards = original.slice(original.indexOf('    require lock_extent('), original.indexOf('    require (signed_flag'))
-const binding = sample.slice(sample.indexOf('    require let FlagRead::'), sample.indexOf('    require (signed_flag'))
+const binding = sample.slice(sample.indexOf('    require lock_extent('), sample.indexOf('    require (signed_flag'))
 assert.ok(declarations && guards && binding)
 copyFileSync(join(lab, 'checked.cell'), join(root, 'layout/src/checked.cell'))
 for (const [policy, key, signature] of [
