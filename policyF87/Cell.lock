@@ -6,11 +6,23 @@ resolver_model = "single-package-coordinate-v1"
 edition = "2027"
 name = "fips204-87-policy"
 version = "0.1.0"
-source_hash = "2650988e427ce53b4543bec42bc808671927f7573ad004bbcc034836f93122e0"
+source_hash = "b410c0e3ff3247f59dfa3974b0ba1573d95ecfda1561afccebb9cffda9f9a420"
 compiler_requirement = "=0.33.0-alpha.2"
 resolver_compiler_version = "0.33.0-alpha.2"
 
 [root]
-manifest_digest = "sha256:39fa09987bce2564ed6c4a47033825b6e62aa95b6a0d71c32e8ec4e71f659ab9"
+manifest_digest = "sha256:b97d49f44e10cb6cec779dd45b590c7443fe5731884299367007ab5a8af3f6c9"
 
-[dependencies]
+[root.dependencies]
+policy_layout = "policy_layout@0.1.0|path:../layout|compiler=3d302e33332e302d616c7068612e32|env=default|features=default"
+
+[dependencies."policy_layout@0.1.0|path:../layout|compiler=3d302e33332e302d616c7068612e32|env=default|features=default"]
+name = "policy_layout"
+version = "0.1.0"
+source_hash = "a04873b38e1fbb1160f84367edc523842d720bf372e00614f9dff949d9c76096"
+manifest_digest = "sha256:64a16c614c0384259480fd96a4e584ed095e4ab09f8fc174f26af9b2cfa3a6e0"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[dependencies."policy_layout@0.1.0|path:../layout|compiler=3d302e33332e302d616c7068612e32|env=default|features=default".source.Path]
+path = "../layout"

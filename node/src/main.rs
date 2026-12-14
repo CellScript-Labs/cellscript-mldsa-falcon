@@ -107,7 +107,7 @@ struct Control {
     tx: Value,
 }
 
-fn controls(tx: &Value, translated: bool, second: bool) -> Result<Vec<Control>> {
+fn controls(tx: &Value, second: bool) -> Result<Vec<Control>> {
     let alter = |index: usize| -> Result<Value> {
         let mut changed = tx.clone();
         let mut data = decode_hex(tx["witnesses"][index].as_str().context("witness")?)?;
@@ -133,7 +133,7 @@ fn controls(tx: &Value, translated: bool, second: bool) -> Result<Vec<Control>> 
         rows.push(Control { name: "extra witness", head: 0, exit: BAD_SIGNATURE, tx: alter(1)? });
         let mut changed = tx.clone();
         changed["witnesses"][0] = json!(witness(None));
-        rows.push(Control { name: "absent lock field", head: 0, exit: if translated { 67 } else { BAD_FORMAT }, tx: changed });
+        rows.push(Control { name: "absent lock field", head: 0, exit: BAD_FORMAT, tx: changed });
         let mut changed = tx.clone();
         changed["outputs_data"][0] = json!(hex0x(b"Return"));
         rows.push(Control { name: "different output data", head: 0, exit: BAD_SIGNATURE, tx: changed });
@@ -162,7 +162,7 @@ fn run(
             messages.push(hex0x(&msg));
         }
         let mut rejected = vec![];
-        for c in controls(&tx, translated, second)? {
+        for c in controls(&tx, second)? {
             let group = heads(second)[c.head].1;
             let code = codes.code(group, translated);
             let source = format!("Inputs[{}].Lock", c.head);

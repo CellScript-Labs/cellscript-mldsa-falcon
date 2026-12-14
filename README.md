@@ -1,5 +1,7 @@
 # ML-DSA and Falcon Locks in CellScript
 
+**Default build at 3a591203** · The eight policies share [one layout package](layout/src/main.cell). All 78 paired numeric exits match, including 70 refusals. All eight missing-verifier controls return 5. Parent ELFs measure 6,072 or 6,088 bytes. The [external programs](docs/POLICY.md) still perform the full signature checks.
+
 [Signing checkpoints](research/checkpoint-review/) · Three deployments covered two ML-DSA providers and Falcon. Both SDKs reconstructed 18 intermediate or complete candidates.
 
 [Signing session v5](research/resolved-session/) · 18 generated SDK reviews matched the signed messages. Both signer orders produced identical transactions.
@@ -14,7 +16,7 @@
 
 **Experimental research.** The eight v2 verifier builds cover both ML-DSA backends at 44, 65 and 87, plus Falcon-512 and Falcon-1024. The signed node study includes twelve confirmed spends. Do not use these artifacts to control funds.
 
-**[0.40 Failure ABI experiment](research/failure-abi/)** · 78/78 paired verdicts and numeric exits agree, including 70 rejections. The public baseline below remains pinned for independent reproduction.
+**[0.40 Failure ABI experiment](research/failure-abi/)** · 78/78 paired verdicts and numeric exits agree, including 70 rejections. The default replay now enforces the same exits.
 
 | Reference | Identity |
 | --- | --- |
@@ -22,7 +24,7 @@
 | Original authors | toastmanAu and Phill · [Full upstream history](https://github.com/toastmanAu/ckb-mldsa-lock/commits/7dc89c7f4d1e6c2f48116082e608f40358986c5c) |
 | Upstream license | MIT declared in the selected contract Cargo manifests. No repository-wide LICENSE found |
 | New implementation | [MIT](LICENSE) · [Attribution and scope](NOTICE.md) |
-| Compiler | [CellScript `1f465296`](https://github.com/CellScript-Labs/CellScript/commit/1f465296582894c0269e890a6fd05c8f9fc1e1b8), Edition 2027, authoring v14 |
+| Compiler | [CellScript `3a591203`](https://github.com/CellScript-Labs/CellScript/commit/3a591203b1dd66e632439035bbca6881fe8bfe58), Edition 2027, authoring v16 |
 
 ## Maintainer Invitation
 

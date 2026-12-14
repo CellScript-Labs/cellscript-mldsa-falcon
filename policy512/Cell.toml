@@ -6,6 +6,7 @@ version = "0.1.0"
 entry = "src/main.cell"
 
 [dependencies]
+policy_layout = { path = "../layout" }
 
 [build]
 target = "riscv64-elf"

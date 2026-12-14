@@ -11,7 +11,7 @@ git archive "$(cat "$lab/baseline.rev")" | tar -x -C "$node_dir"
 cd "$node_dir"
 git init --quiet
 export CARGO_TARGET_DIR="$node_dir/target"
-ln -s "$root/.deps" .deps
+"$root/scripts/study-deps.sh" "$root"
 mkdir -p target/artifacts
 for policy in "$lab"/source/policy*; do
     name=$(basename "$policy")

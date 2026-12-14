@@ -35,7 +35,7 @@ fn freeze(path: &Path, network: &Value, package: &str) {
     fs::create_dir_all(path.join("src")).unwrap();
     fs::copy(format!("research/failure-abi/source/{package}/src/main.cell"), path.join("src/main.cell")).unwrap();
     let genesis = network["genesis_hash"].as_str().unwrap();
-    let manifest = fs::read_to_string(format!("{package}/Cell.toml")).unwrap();
+    let manifest = fs::read_to_string(format!("research/authoring-v16/source/{package}/Cell.toml")).unwrap();
     fs::write(
         path.join("Cell.toml"),
         format!("{manifest}\n[environments.dev]\nchain_id = \"ckb_integration_test\"\ngenesis_hash = \"{genesis}\"\n"),

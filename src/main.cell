@@ -1,7 +1,7 @@
 module pq::envelope;
 
 // These are wire format predicates only. No signature is authenticated here.
-action verify() {
+pub action verify() {
     let cell = source::input(0);
     require ckb::cell_lock_size(cell) == 90;
     require ckb::cell_lock_u8(cell, 53) == 128;

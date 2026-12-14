@@ -6,11 +6,23 @@ resolver_model = "single-package-coordinate-v1"
 edition = "2027"
 name = "falcon1024-policy"
 version = "0.1.0"
-source_hash = "82c89d9d5396b35c3513303c7b8c5911c4c59ca0ae770cd98ed50b3fb8975c81"
+source_hash = "283cd8ab978839422ba4c8c96ca5c9852e602ca7fa66f89a8de9326fa89fd765"
 compiler_requirement = "=0.33.0-alpha.2"
 resolver_compiler_version = "0.33.0-alpha.2"
 
 [root]
-manifest_digest = "sha256:a045a4540584287569842766e9d935f37bfa1ca54e38e4d65cf59a04b11f653c"
+manifest_digest = "sha256:dcaa34eebb9bc6911ccf5852a691e7e65d0a2350584c40053514b48795f8026c"
 
-[dependencies]
+[root.dependencies]
+policy_layout = "policy_layout@0.1.0|path:../layout|compiler=3d302e33332e302d616c7068612e32|env=default|features=default"
+
+[dependencies."policy_layout@0.1.0|path:../layout|compiler=3d302e33332e302d616c7068612e32|env=default|features=default"]
+name = "policy_layout"
+version = "0.1.0"
+source_hash = "a04873b38e1fbb1160f84367edc523842d720bf372e00614f9dff949d9c76096"
+manifest_digest = "sha256:64a16c614c0384259480fd96a4e584ed095e4ab09f8fc174f26af9b2cfa3a6e0"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[dependencies."policy_layout@0.1.0|path:../layout|compiler=3d302e33332e302d616c7068612e32|env=default|features=default".source.Path]
+path = "../layout"

@@ -21,7 +21,7 @@ driver=research/resolved-session
 git checkout -q "$(cat "$lab/driver.rev")" -- "$driver"
 git apply --unidiff-zero --whitespace=error-all "$lab/checkpoint.patch"
 cp "$lab/compiler.rev" "$driver/"
-ln -s "$repo/.deps" .deps
+"$repo/scripts/study-deps.sh" "$repo"
 export REFERENCE_DIR="${REFERENCE_DIR:-$repo/target}"
 if [[ ${3:-} == --fresh ]]; then
     "$driver/replay.sh" "$compiler" "$sdk" --fresh

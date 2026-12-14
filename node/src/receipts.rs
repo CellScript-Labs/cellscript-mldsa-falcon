@@ -48,7 +48,7 @@ fn replay_step(
     }
     ensure!(receipt["messages"] == json!(messages));
     ensure!(tx == &reconstructed);
-    let cases = controls(tx, translated, second)?;
+    let cases = controls(tx, second)?;
     let rejected = receipt["rejected"].as_array().context("rejections")?;
     ensure!(rejected.len() == cases.len());
     for (result, c) in rejected.iter().zip(cases) {

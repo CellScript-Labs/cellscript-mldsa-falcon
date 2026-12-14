@@ -15,7 +15,7 @@ trap 'rm -r -- "$temp"' EXIT
 git clone --quiet --shared --no-checkout "$repo" "$temp/repo"
 cd "$temp/repo"
 git checkout --quiet "$(cat "$lab/fixtures.rev")" -- research/resolved-group research/wallet-coverage research/authoring-v16 research/operation-review
-ln -s "$repo/.deps" .deps
+"$repo/scripts/study-deps.sh" "$repo"
 cmp "$lab/compiler.rev" research/operation-review/compiler.rev
 cp "$lab/compiler.rev" research/resolved-group/compiler.rev
 # The current Profile can own a vector of fields. Reuse requires an explicit clone.

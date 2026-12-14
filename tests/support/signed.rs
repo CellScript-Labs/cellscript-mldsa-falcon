@@ -164,6 +164,7 @@ fn replay(suffix: &str, flag: u8, other: Option<&str>) {
         assert_eq!(a["exit"], exit, "{change:?}");
         eprintln!("{change:?} translated");
         let b = run(translated, Some(&original), change, flag, key);
+        assert_eq!(b["exit"], exit, "{change:?}");
         assert_eq!(a["tx_bytes"].as_u64().unwrap() + 37, b["tx_bytes"]);
         assert_ne!(a["signing_digest"], b["signing_digest"]);
         rows.push(json!({"case":change,"upstream":a,"cellscript":b}));

@@ -6,7 +6,7 @@ The [saved trial](signed.json) uses [CKB 0.207.0](https://github.com/nervosnetwo
 
 After installing the [build tools](../README.md), run `./scripts/check.sh` for offline receipt replay. The initial dependency fetch requires network access. For a new chain, install Rust 1.95.0, Clang, libclang, CMake, Make, pkg-config, OpenSSL headers and Protobuf tooling, then run `./scripts/node.sh`. The script builds the [pinned node](../node/ckb.rev) unless `CKB_BIN` names an existing matching local build. It writes fresh receipts under `target/devnet.*` and replays those files. No wallet, public network or persistent keys are involved.
 
-The recorded Linux x86-64 executable has SHA-256 `1324c336361f7293914cccd691ce9fe249a122b49a02800d82607a49c6f9644b`. Fresh runs record their own digest and use new keys. Check the revision, integration genesis, inputs, witness layout, output rules and control results across runs. Compare exact transaction hashes and cycle values only within one run.
+The recorded Linux x86-64 executable has SHA-256 `4920513cd602d55393c860a20502a1b20b472a8d5b81d06f63579933585c21bb`. Fresh runs record their own digest and use new keys. Check the revision, integration genesis, inputs, witness layout, output rules and control results across runs. Compare exact transaction hashes and cycle values only within one run.
 
 ## Spend graph
 
@@ -22,15 +22,15 @@ The [transcript](../node/src/transcript.rs) starts with the raw transaction hash
 
 | Trial | Step | Original cycles | CellScript plus verifier cycles |
 | --- | --- | ---: | ---: |
-| RustCrypto | Rotation | 18,660,185 | 18,842,503 |
-| RustCrypto | Return | 17,290,018 | 17,378,719 |
-| fips204 | Rotation | 19,159,459 | 19,341,374 |
-| fips204 | Return | 15,302,869 | 15,392,258 |
-| Falcon | Rotation | 5,650,492 | 5,832,324 |
-| Falcon | Return | 1,535,413 | 1,633,390 |
+| RustCrypto | Rotation | 18,660,505 | 18,846,277 |
+| RustCrypto | Return | 17,290,534 | 17,380,401 |
+| fips204 | Rotation | 19,159,304 | 19,344,104 |
+| fips204 | Return | 15,303,868 | 15,394,005 |
+| Falcon | Rotation | 5,648,625 | 5,835,163 |
+| Falcon | Return | 1,544,115 | 1,626,385 |
 
 The table uses whole-transaction dry-run cycles confirmed by offline Script replay. It excludes the shared setup. Signatures, outpoints and transaction bytes differ across arms. These observations measure the recorded transactions and do not isolate the compiler's cost.
 
-Each arm includes seven negative dry runs. The rotation changes each group's signature separately and also changes the continuation witness. The return changes the signature, extra witness, Lock presence and output data separately. The six signature failures return 46 on both arms. An absent Lock field returns 43 upstream and 67 under CellScript. Rejected controls are never submitted.
+Each arm includes seven negative dry runs. The rotation changes each group's signature separately and also changes the continuation witness. The return changes the signature, extra witness, Lock presence and output data separately. The six signature failures return 46 on both arms. An absent Lock field returns 43 on both arms. Rejected controls are never submitted.
 
 [Offline verification](../node/src/receipts.rs) restores the redacted code cells from the rebuilt binaries, checks hashes and outpoints, reconstructs the two transactions, verifies each signature in host code and executes both accepted and rejected spends in CKB-VM. It checks the expected group, code hash and numeric error on every rejection. Test mutations cover a wrong verifier digest, a signature from the other arm and a removed control. The saved data supports Script replay. Establishing chain inclusion independently requires the fresh node run. Neither Developer and Architect bundle acceptance nor production deployment is claimed.

@@ -1,6 +1,6 @@
 {
   "upstream": "7dc89c7f4d1e6c2f48116082e608f40358986c5c",
-  "compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "compiler": "3a591203b1dd66e632439035bbca6881fe8bfe58",
   "files": {
     "signed-falcon.json": {
       "/cellscript/0": {
@@ -33,7 +33,7 @@
             "bytes": 15
           }
         ],
-        "sha256": "bc80d303933cf6e594e656b2d6f11d00c11abccf173bc6563b08c5d02cdf7317"
+        "sha256": "5b70965a9bc64c57752a6d28f717c91c632a46f5d35e5f861b897b40f5a3bd2b"
       },
       "/cellscript/1": {
         "input_count": 1,
@@ -53,12 +53,12 @@
             "bytes": 16
           }
         ],
-        "sha256": "de3060d0df958e03653eba253277cc910419b7e8f161ca72455ebb441bd5c444"
+        "sha256": "a574d122e0190cb68ed770e2bd3f106eca875fb2f6402e135e87d79d3f858c02"
       },
       "/deployment": {
-        "input_count": 58,
+        "input_count": 59,
         "setup": true,
-        "sha256": "4e3fc7331c10ed4437f9b669e5bb0e75e143acd436493f74a4aef2305599c88a"
+        "sha256": "f9c77dedd8594fc43ce46c40a45237039f6bdb696384d9f7a41cdadd55a81ef2"
       },
       "/original/0": {
         "input_count": 3,
@@ -90,7 +90,7 @@
             "bytes": 15
           }
         ],
-        "sha256": "56146fb5e1861c823be24f5b8212fd043e70cae9d1fffb0b4ce19776ad57b1b0"
+        "sha256": "3f4e892f939641f83a4a4885b8531e164158e8c08eb7638a0c2cd6e3f85af777"
       },
       "/original/1": {
         "input_count": 1,
@@ -110,7 +110,7 @@
             "bytes": 16
           }
         ],
-        "sha256": "1b0c277dbe7e5cbc71d965f03726256a50437cf460ef5c28935fedae5d90c302"
+        "sha256": "d13e87cd00f805f3e0db793aa5ca42d465d54914947b7a8e7e1a9bffefdddea2"
       }
     },
     "signed-fips204.json": {
@@ -144,7 +144,7 @@
             "bytes": 15
           }
         ],
-        "sha256": "b19840fb1686a402317ee1eb920791628c7f0023e1ce03fcff11b73cf03f75aa"
+        "sha256": "aebde97af4f6bf48ddf53c052708bb5a1030b384a1c9aaf150348f0332ffbb49"
       },
       "/cellscript/1": {
         "input_count": 1,
@@ -164,7 +164,7 @@
             "bytes": 16
           }
         ],
-        "sha256": "44daf2e03cfc5728e6d94724000f64269c83c08c6acc9ac444d96509992d96cb"
+        "sha256": "aa6ce3a9f49b80ee8087cebc9876d0df4cea26389c48392bab625676e53cdf54"
       },
       "/deployment": {
         "input_count": 91,
@@ -201,7 +201,7 @@
             "bytes": 15
           }
         ],
-        "sha256": "77fe4f954750475e550b4567bb0d0df5a51cd9a918542a3cf8e0ed38deb2c69b"
+        "sha256": "23bfcd3e194adfaf6ccbf9551941e1c397876d35a37ef207bf89780bd9807b73"
       },
       "/original/1": {
         "input_count": 1,
@@ -221,7 +221,7 @@
             "bytes": 16
           }
         ],
-        "sha256": "eaa5f072c0517eaa960a39b0362c2e244730d85371c30d95993ff0bab4e7a5ff"
+        "sha256": "5e2aa8d051f20003110e681f595cd7576be4471202a61c15881d8d0606962a6a"
       }
     },
     "signed.json": {
@@ -255,7 +255,7 @@
             "bytes": 15
           }
         ],
-        "sha256": "340b03b3064e4040f42f5a9a4f495f51345c6107797fb9a16cfa42ffa61f29c3"
+        "sha256": "b7e5074622999ed59aec9033d89c86e122fa46f1462891a8ae15526aa8b863b5"
       },
       "/cellscript/1": {
         "input_count": 1,
@@ -275,7 +275,7 @@
             "bytes": 16
           }
         ],
-        "sha256": "30397e5ece17460046a431291e371f57401ce42135b42cd5ac348252178c2332"
+        "sha256": "7450e61b411b128a6ac6642192768bcd94683a41b73cc7005fb8a67b57cb7fd9"
       },
       "/deployment": {
         "input_count": 116,
@@ -312,7 +312,7 @@
             "bytes": 15
           }
         ],
-        "sha256": "45af98494039999891c2401d8258b60a16ff20adf2c786a830165c49d8c1ac0a"
+        "sha256": "1bc177849170ab5e6dd14ad7aa6ccb28abb4d7d6b4fb163b07f01fb8775278ae"
       },
       "/original/1": {
         "input_count": 1,
@@ -332,7 +332,7 @@
             "bytes": 16
           }
         ],
-        "sha256": "bd971600cb64cce9a7e9d70db53588d3e5b9155aac8f8593d0ef2f1d2de2ea8d"
+        "sha256": "bc8211351027a8830f67f4ee3f9d58105c474984631b2e926c495bcf31147f55"
       }
     }
   }

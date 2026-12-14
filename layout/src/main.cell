@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: MIT
+module policy_layout;
+
+use cellscript::checked_bytes::{lock_end_matches, script_args_exact};
+
+const HEADER_BYTES: u64 = 5;
+const ARG_BYTES: u64 = HEADER_BYTES + 32;
+
+// The big-endian policy header precedes the 32-byte key hash. Zero fails the
+// common prefix check. The last byte has a separate protocol error.
+pub fn header(input: SourceView) -> u64 {
+    let total = ckb::cell_lock_size(input);
+    if !script_args_exact(total, ARG_BYTES) { return 0; }
+    let start = total - ARG_BYTES;
+    let mut word: u64 = 0;
+    for i in 0..HEADER_BYTES {
+        word = word * 256 + ckb::cell_lock_u8(input, start + i);
+    }
+    return word;
+}
+
+pub fn lock_extent(input: SourceView, length: u64) -> bool {
+    return lock_end_matches(input, length);
+}

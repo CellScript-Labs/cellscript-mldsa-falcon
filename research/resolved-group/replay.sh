@@ -11,7 +11,7 @@ stage=$(mktemp -d "$base/driver.XXXXXXXX")
 trap 'rm -r -- "$stage"' EXIT
 git -C "$repo" archive "$(cat "$lab/driver.rev")" | tar -x -C "$stage"
 cd "$stage"
-ln -s "$repo/.deps" .deps
+"$repo/scripts/study-deps.sh" "$repo"
 prior=research/authoring-v16/signed
 (cd "$prior" && sha256sum --check receipts.sha256)
 mkdir -p target/deps/cellscript target/artifacts

@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ./scripts/reference.sh
+cmp .deps/cellscript/examples/checked-bytes/checked.cell layout/src/checked.cell
 cargo run --locked
 cargo test --locked --tests -- --test-threads=1 | tee target/comparison.log
 grep -Fq 'test result: ok. 9 passed; 0 failed;' target/comparison.log

@@ -6,11 +6,23 @@ resolver_model = "single-package-coordinate-v1"
 edition = "2027"
 name = "mldsa44-policy"
 version = "0.1.0"
-source_hash = "c272cefc20bfb6ad6a1f2276f1b094ebd537121cb5d520998553e96f5d175453"
+source_hash = "46d3249860e5be68f9f106b96a64b1a467a3b7d6ace8e3a53435c4837cfdde86"
 compiler_requirement = "=0.33.0-alpha.2"
 resolver_compiler_version = "0.33.0-alpha.2"
 
 [root]
-manifest_digest = "sha256:1e76fe9c9449039ff6027830e041b5a9ad6ef38787f8c46ef7ea4a55c229cdc9"
+manifest_digest = "sha256:9ffedae0cb3cce80dc05447a4552fa8c3444da29287683e72f5213d3647e01b5"
 
-[dependencies]
+[root.dependencies]
+policy_layout = "policy_layout@0.1.0|path:../layout|compiler=3d302e33332e302d616c7068612e32|env=default|features=default"
+
+[dependencies."policy_layout@0.1.0|path:../layout|compiler=3d302e33332e302d616c7068612e32|env=default|features=default"]
+name = "policy_layout"
+version = "0.1.0"
+source_hash = "a04873b38e1fbb1160f84367edc523842d720bf372e00614f9dff949d9c76096"
+manifest_digest = "sha256:64a16c614c0384259480fd96a4e584ed095e4ab09f8fc174f26af9b2cfa3a6e0"
+compiler_requirement = "=0.33.0-alpha.2"
+resolver_compiler_version = "0.33.0-alpha.2"
+
+[dependencies."policy_layout@0.1.0|path:../layout|compiler=3d302e33332e302d616c7068612e32|env=default|features=default".source.Path]
+path = "../layout"

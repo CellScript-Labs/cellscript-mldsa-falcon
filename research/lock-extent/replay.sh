@@ -10,7 +10,7 @@ trap 'rm -r -- "$stage"' EXIT
 git -C "$repo" archive "$(cat "$lab/source.rev")" | tar -x -C "$stage"
 cd "$stage"
 git apply --unidiff-zero --whitespace=error-all "$lab/measure.patch"
-ln -s "$repo/.deps" .deps
+"$repo/scripts/study-deps.sh" "$repo"
 mkdir -p target
 for suffix in '' 44 87 F44 F65 F87 512 1024; do
     cp "$repo/target/upstream$suffix.elf" target/

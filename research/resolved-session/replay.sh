@@ -20,7 +20,7 @@ stage=$(mktemp -d "$base/driver.XXXXXXXX")
 trap 'rm -r -- "$stage"' EXIT
 git -C "$repo" archive "$(cat "$lab/driver.rev")" | tar -x -C "$stage"
 cd "$stage"
-ln -s "$repo/.deps" .deps
+"$repo/scripts/study-deps.sh" "$repo"
 mkdir -p target/mixed-deps/{cellscript,ckb-sdk-rust} target/artifacts
 git -C "$compiler" archive "$(cat "$lab/compiler.rev")" | tar -x -C target/mixed-deps/cellscript
 git -C "$sdk" archive "$(cat research/mixed-bundle/sdk.rev)" | tar -x -C target/mixed-deps/ckb-sdk-rust

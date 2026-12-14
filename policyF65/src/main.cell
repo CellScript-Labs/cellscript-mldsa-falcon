@@ -1,16 +1,27 @@
 module fips204_65::authorization;
 
-public lock unlock() {
-    let input = source::group_input(0);
-    require ckb::cell_lock_size(input) == 90;
-    require ckb::cell_lock_u8(input, 53) == 128;
-    for i in 54..57 {
-        require ckb::cell_lock_u8(input, i) == 1;
-    }
-    require ckb::cell_lock_u8(input, 57) == 122;
-    let bytes = witness::bounded_lock(input, 5262);
-    require bytes.size == 5262;
-    require witness::byte(bytes, 0) == 123;
+error PolicyError {
+    InvalidParamId = 40,
+    InvalidLockLength = 43,
+    InvalidLockArgsLength = 44,
+}
+
+use policy_layout::{header, lock_extent};
+
+const SIGNED_BYTES: u64 = 5262;
+const PARAMETER: u64 = 122;
+
+pub lock unlock() {
+    let input = source::group_input_view(0);
+    let flags = header(input);
+    require flags / 256 == 0x80010101 else PolicyError::InvalidLockArgsLength;
+    require flags % 256 == PARAMETER else PolicyError::InvalidParamId;
+    require lock_extent(input, SIGNED_BYTES) else PolicyError::InvalidLockLength;
+    let bytes = witness::bounded_lock(input, SIGNED_BYTES);
+    require bytes.size == SIGNED_BYTES else PolicyError::InvalidLockLength;
+    let signed_flag = witness::byte(bytes, 0);
+    require (signed_flag & 1) == 1 else PolicyError::InvalidLockLength;
+    require signed_flag == PARAMETER + 1 else PolicyError::InvalidParamId;
 
     // The original Lock rechecks the complete policy and signature.
     let verifier = Hash::from_bytes(b"\xc2\xa5\x6b\x6a\x91\xd8\x3c\x7b\x77\x86\xe0\x3a\xe3\x63\xfa\xfa\x86\x95\xd3\x48\xaa\x23\x11\x36\x23\x19\x1b\x23\xf6\x91\xab\x18");
