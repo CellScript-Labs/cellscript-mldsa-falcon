@@ -1,6 +1,6 @@
 # Attribution
 
-The [typed signature study](research/checked-bytes-v17/) vendors the [CellScript checked byte module](https://github.com/CellScript-Labs/CellScript/blob/6be3f6bd7294ede774f9981bbe16795672f989e9/examples/checked-bytes/checked.cell) under the [CellScript MIT notice](licenses/CellScript-MIT).
+The [typed signature study](research/checked-bytes-v17/) vendors the [CellScript checked byte module](https://github.com/CellScript-Labs/CellScript/blob/ecdb980f6aa275bb1df6ba03a6d614eec483c67f/examples/checked-bytes/checked.cell) under the [CellScript MIT notice](licenses/CellScript-MIT).
 
 The new code in this repository is licensed under [MIT](LICENSE). Existing works and external dependencies retain their own notices and terms.
 

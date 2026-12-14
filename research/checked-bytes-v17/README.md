@@ -20,7 +20,7 @@ to a bounded byte read on the same group input. The decoder checks the
 table and the Bytes count. Since the first interval starts at 16 and
 ends at 20 plus the expected width, its verified payload has exactly
 that width. This removes one explicit size query. A decoder failure
-retains its runtime identity. The [compiler controls](https://github.com/CellScript-Labs/CellScript/blob/6be3f6bd7294ede774f9981bbe16795672f989e9/tests/structured_witness_views.rs)
+retains its runtime identity. The [compiler controls](https://github.com/CellScript-Labs/CellScript/blob/ecdb980f6aa275bb1df6ba03a6d614eec483c67f/tests/structured_witness_views.rs)
 include a second length error assignment to distinguish policy exit 43
 from truncation with the same number. Full signature checks remain with
 the [external programs](../../docs/POLICY.md).
