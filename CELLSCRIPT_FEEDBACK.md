@@ -1,5 +1,9 @@
 # CellScript feedback · ML-DSA and Falcon Locks
 
+## Typed signature records · #149, #150 and #155
+
+The [candidate](research/checked-bytes-v17/) uses a projected flag after the declared length guard. The bounded byte read verifies the selected interval and its Bytes count. The caller maps a length mismatch to 43 and lets terminal decoder failures propagate. The existing eight policy and verifier bindings remain distinct. The cost and exit comparison awaits execution.
+
 ## Default build on 0.40 · 2026-12-14
 
 The eight policies share [one layout package](layout/src/main.cell). All 78 paired numeric exits match, including 70 refusals. All eight missing-verifier controls return 5. Parent ELFs measure 6,072 or 6,088 bytes. The [external programs](docs/POLICY.md) still perform the full signature checks. The [compiler pin](compiler.rev) also supplies the byte access library. The check script compares the vendored module with the compiler source. Earlier studies below refer to their recorded revisions.

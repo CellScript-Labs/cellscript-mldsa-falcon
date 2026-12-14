@@ -1,5 +1,7 @@
 # ML-DSA and Falcon Locks in CellScript
 
+[Typed signature records on v17](research/checked-bytes-v17/) derive all five wire widths across eight policies and project the signed flag. Execution and cost review are pending.
+
 [Signed replay on 0.40](research/checked-v17/) covers 9 entries and 251 proof records in each admission mode. Both modes passed 34 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
 
 **Default build at 3a591203** · The eight policies share [one layout package](layout/src/main.cell). All 78 paired numeric exits match, including 70 refusals. All eight missing-verifier controls return 5. Parent ELFs measure 6,072 or 6,088 bytes. The [external programs](docs/POLICY.md) still perform the full signature checks.

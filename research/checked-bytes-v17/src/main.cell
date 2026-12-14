@@ -1,0 +1,55 @@
+module mldsa65::authorization;
+
+error PolicyError {
+    InvalidParamId = 40,
+    InvalidLockLength = 43,
+    InvalidLockArgsLength = 44,
+}
+
+use policy_layout::{header, lock_extent};
+
+const KEY_BYTES: u64 = 1952;
+const SIGNATURE_BYTES: u64 = 3309;
+
+struct SignedWire has fixed, serializable {
+    flag: u8,
+    public_key: [u8; KEY_BYTES],
+    signature: [u8; SIGNATURE_BYTES],
+}
+
+const SIGNED_BYTES: u64 = encoded_size::<SignedWire>();
+enum FlagRead { WrongLength, Value(u64), }
+
+fn read_flag(input: SourceView) -> FlagRead {
+    if !lock_extent(input, SIGNED_BYTES) { return FlagRead::WrongLength; }
+    let bytes = witness::bounded_lock(input, SIGNED_BYTES);
+    let flag = witness::view_at::<SignedWire>(bytes, 0).flag as u64;
+    return FlagRead::Value(flag);
+}
+
+const PARAMETER: u64 = 122;
+
+pub lock unlock() {
+    let input = source::group_input_view(0);
+    let flags = header(input);
+    require flags / 256 == 0x80010101 else PolicyError::InvalidLockArgsLength;
+    require flags % 256 == PARAMETER else PolicyError::InvalidParamId;
+    require let FlagRead::Value(signed_flag) = read_flag(input) else PolicyError::InvalidLockLength;
+    require (signed_flag & 1) == 1 else PolicyError::InvalidLockLength;
+    require signed_flag == PARAMETER + 1 else PolicyError::InvalidParamId;
+
+    // The original Lock rechecks the complete policy and signature.
+    let verifier = Hash::from_bytes(b"\xd9\xcd\xe1\x37\x37\xdf\x33\x5a\xda\x87\x7e\x96\x8c\xe7\x4a\x82\xb4\xfc\xb1\x60\xe5\xed\xa2\xfa\xe7\x6e\x15\xe3\xe0\x17\xe3\xe4");
+    let count = ckb::cell_count(source::cell_dep(0));
+    let mut position = count;
+    for index in 0..count {
+        if ckb::cell_data_hash_field(source::cell_dep(index)) == verifier {
+            position = index;
+            break;
+        }
+    }
+    require position < count;
+    ckb::trusted_exec_cell_dep_u8_args(position, Hash::from_bytes(b"\xd9\xcd\xe1\x37\x37\xdf\x33\x5a\xda\x87\x7e\x96\x8c\xe7\x4a\x82\xb4\xfc\xb1\x60\xe5\xed\xa2\xfa\xe7\x6e\x15\xe3\xe0\x17\xe3\xe4"), 1, 49, 0, 0, 0);
+    require false;
+    true
+}

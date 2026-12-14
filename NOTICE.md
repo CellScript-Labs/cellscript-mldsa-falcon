@@ -1,5 +1,7 @@
 # Attribution
 
+The [typed signature study](research/checked-bytes-v17/) vendors the [CellScript checked byte module](https://github.com/CellScript-Labs/CellScript/blob/6be3f6bd7294ede774f9981bbe16795672f989e9/examples/checked-bytes/checked.cell) under the [CellScript MIT notice](licenses/CellScript-MIT).
+
 The new code in this repository is licensed under [MIT](LICENSE). Existing works and external dependencies retain their own notices and terms.
 
 ML-DSA and Falcon Locks is the work of toastmanAu and Phill. See [the reference tree](https://github.com/toastmanAu/ckb-mldsa-lock/tree/7dc89c7f4d1e6c2f48116082e608f40358986c5c) and the [author history](https://github.com/toastmanAu/ckb-mldsa-lock/commits/7dc89c7f4d1e6c2f48116082e608f40358986c5c). MIT declared in the selected contract Cargo manifests. No repository-wide LICENSE found.

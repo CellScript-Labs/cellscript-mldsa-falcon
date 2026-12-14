@@ -1,0 +1,10 @@
+--- a/tests/support/signed.rs
++++ b/tests/support/signed.rs
+@@ -99,0 +100 @@
++    assert_eq!(group.stepped_cycles, group.authoritative_cycles);
+@@ -110,0 +112,2 @@
++            "ecalls":vm.syscalls.values().sum::<u64>(),
++            "syscalls":vm.syscalls,
+@@ -116,0 +120,2 @@
++        "packed":hex::encode(tx.data().as_slice()),
++        "input":hex::encode(input.as_slice()),
