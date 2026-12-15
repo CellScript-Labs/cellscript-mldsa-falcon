@@ -6,7 +6,7 @@ resolver_model = "single-package-coordinate-v1"
 edition = "2027"
 name = "mldsa44-policy"
 version = "0.1.0"
-source_hash = "46d3249860e5be68f9f106b96a64b1a467a3b7d6ace8e3a53435c4837cfdde86"
+source_hash = "e9ac18ebed04d9b11f47c398afd1596d30a762d9080373a70a0551de6bbbc90b"
 compiler_requirement = "=0.33.0-alpha.2"
 resolver_compiler_version = "0.33.0-alpha.2"
 
@@ -19,7 +19,7 @@ policy_layout = "policy_layout@0.1.0|path:../layout|compiler=3d302e33332e302d616
 [dependencies."policy_layout@0.1.0|path:../layout|compiler=3d302e33332e302d616c7068612e32|env=default|features=default"]
 name = "policy_layout"
 version = "0.1.0"
-source_hash = "a04873b38e1fbb1160f84367edc523842d720bf372e00614f9dff949d9c76096"
+source_hash = "bbfd25b96de0c9abd5bbfc2ba85f917823650dd8c27afaa1a9da260ce55c28fc"
 manifest_digest = "sha256:64a16c614c0384259480fd96a4e584ed095e4ab09f8fc174f26af9b2cfa3a6e0"
 compiler_requirement = "=0.33.0-alpha.2"
 resolver_compiler_version = "0.33.0-alpha.2"

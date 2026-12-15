@@ -6,7 +6,7 @@ resolver_model = "single-package-coordinate-v1"
 edition = "2027"
 name = "policy_layout"
 version = "0.1.0"
-source_hash = "a04873b38e1fbb1160f84367edc523842d720bf372e00614f9dff949d9c76096"
+source_hash = "bbfd25b96de0c9abd5bbfc2ba85f917823650dd8c27afaa1a9da260ce55c28fc"
 compiler_requirement = "=0.33.0-alpha.2"
 resolver_compiler_version = "0.33.0-alpha.2"
 

@@ -8,7 +8,17 @@ error PolicyError {
 
 use policy_layout::{header, lock_extent};
 
-const SIGNED_BYTES: u64 = 5262;
+const KEY_BYTES: u64 = 1952;
+const SIGNATURE_BYTES: u64 = 3309;
+
+struct SignedWire has fixed, serializable {
+    flag: u8,
+    public_key: [u8; KEY_BYTES],
+    signature: [u8; SIGNATURE_BYTES],
+}
+
+const SIGNED_BYTES: u64 = encoded_size::<SignedWire>();
+
 const PARAMETER: u64 = 122;
 
 pub lock unlock() {
@@ -18,8 +28,7 @@ pub lock unlock() {
     require flags % 256 == PARAMETER else PolicyError::InvalidParamId;
     require lock_extent(input, SIGNED_BYTES) else PolicyError::InvalidLockLength;
     let bytes = witness::bounded_lock(input, SIGNED_BYTES);
-    require bytes.size == SIGNED_BYTES else PolicyError::InvalidLockLength;
-    let signed_flag = witness::byte(bytes, 0);
+    let signed_flag = witness::view_at::<SignedWire>(bytes, 0).flag as u64;
     require (signed_flag & 1) == 1 else PolicyError::InvalidLockLength;
     require signed_flag == PARAMETER + 1 else PolicyError::InvalidParamId;
 

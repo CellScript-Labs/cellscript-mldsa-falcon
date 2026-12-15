@@ -1,10 +1,10 @@
 # ML-DSA and Falcon Locks in CellScript
 
-[Typed signature records on v17](research/checked-bytes-v17/) derive all five wire widths across eight policies and project the signed flag. Execution and cost review are pending.
+Authoring v17 is now the default. The eight policies derive their five packed widths from SignedWire and project the signed flag through the bounded Lock view. Each policy retains its own parameter identifier and pinned external verifier. [RustCrypto](docs/signed.json), [FIPS 204](docs/signed-fips204.json) and [Falcon](docs/signed-falcon.json) have fresh signed node receipts. The [original wire comparison](research/checked-bytes-v17/) retains its own compiler pin.
 
 [Signed replay on 0.40](research/checked-v17/) covers 9 entries and 251 proof records in each admission mode. Both modes passed 34 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
 
-**Default build at 3a591203** · The eight policies share [one layout package](layout/src/main.cell). All 78 paired numeric exits match, including 70 refusals. All eight missing-verifier controls return 5. Parent ELFs measure 6,072 or 6,088 bytes. The [external programs](docs/POLICY.md) still perform the full signature checks.
+**Default build at ff66ab05** · The eight policies share [one layout package](layout/src/main.cell). All 78 paired numeric exits match, including 70 refusals. All eight missing-verifier controls return 5. Parent ELFs measure 6,072 or 6,088 bytes. The [external programs](docs/POLICY.md) still perform the full signature checks.
 
 [Signing checkpoints](research/checkpoint-review/) · Three deployments covered two ML-DSA providers and Falcon. Both SDKs reconstructed 18 intermediate or complete candidates.
 
@@ -28,7 +28,7 @@
 | Original authors | toastmanAu and Phill · [Full upstream history](https://github.com/toastmanAu/ckb-mldsa-lock/commits/7dc89c7f4d1e6c2f48116082e608f40358986c5c) |
 | Upstream license | MIT declared in the selected contract Cargo manifests. No repository-wide LICENSE found |
 | New implementation | [MIT](LICENSE) · [Attribution and scope](NOTICE.md) |
-| Compiler | [CellScript `3a591203`](https://github.com/CellScript-Labs/CellScript/commit/3a591203b1dd66e632439035bbca6881fe8bfe58), Edition 2027, authoring v16 |
+| Compiler | [CellScript `ff66ab05`](https://github.com/CellScript-Labs/CellScript/commit/ff66ab053e07440c522b0b68929be8cb2570d69d), Edition 2027, authoring v17 |
 
 ## Maintainer Invitation
 
