@@ -1,0 +1,10 @@
+--- a/node/src/receipts.rs
++++ b/node/src/receipts.rs
+@@ -1,0 +2,2 @@
++#[path = "guest.rs"] mod guest;
++#[path = "coverage.rs"] mod coverage;
+@@ -47,0 +50,2 @@
++        guest::check(ctx, tx, head, translated, codes.family.domain(), codes.code(group, false), &hex0x(&msg), "accepted")?;
++        coverage::check(ctx, tx, head, translated, codes.family.domain(), msg)?;
+@@ -55,0 +60 @@
++        guest::check(ctx, &c.tx, c.head, translated, codes.family.domain(), codes.code(group, false), &messages[c.head], c.name)?;
